@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn tập Trắc nghiệm ERP (300 Câu hỏi)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .dark .custom-scroll::-webkit-scrollbar-thumb { background: #475569; }
+    .sap-window {
+      border: 2px solid #9db6d1;
+      background: #e9eff5;
+      color: #1a202c;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .sap-titlebar {
+      background: linear-gradient(180deg, #b8cde3 0%, #8fb1d4 100%);
+      padding: 6px 12px;
+      font-weight: 700;
+      font-style: italic;
+      font-size: 0.9rem;
+      border-bottom: 1px solid #7294b8;
+    }
+    .sap-tab {
+      background: #d7e3ef;
+      border: 1px solid #9db6d1;
+      border-bottom: none;
+      padding: 3px 10px;
+      font-size: 0.72rem;
+      border-radius: 4px 4px 0 0;
+    }
+    .sap-tab.active {
+      background: #ffffff;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .flow-arrow::after {
+      content: "→";
+      font-weight: 800;
+      color: #2563eb;
+      margin: 0 4px;
+    }
+    @media (max-width: 640px) {
+      .flow-arrow::after { content: "↓"; display: block; text-align: center; margin: 2px 0; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-extrabold text-sm shadow">
+          ERP
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold leading-tight">Ôn tập Trắc nghiệm ERP (300 Câu hỏi)</h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">Nguồn: TRAC NGHIEM THAM KHAO.pdf • Giữ nguyên đáp án gốc (câu 39 khuyết trong đề)</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="toggleModeBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition">
+          Chế độ: Làm từng câu
+        </button>
+        <button id="reportBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition shadow-sm">
+          Nộp bài &amp; Xem báo cáo
+        </button>
+        <button id="resetBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:hover:bg-rose-900/60 dark:text-rose-300 border border-rose-200 dark:border-rose-800 transition">
+          Làm lại từ đầu
+        </button>
+        <button id="themeToggle" title="Đổi giao diện Sáng/Tối" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition text-sm">
+          🌓
+        </button>
+      </div>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 pb-2.5">
+      <div class="flex items-center justify-between text-[11px] font-medium text-slate-600 dark:text-slate-400 mb-1">
+        <span id="progressText">Đã trả lời: 0 / 299 (0%)</span>
+        <div class="flex items-center gap-3">
+          <span class="text-emerald-600 dark:text-emerald-400">Đúng: <strong id="correctCount">0</strong></span>
+          <span class="text-rose-600 dark:text-rose-400">Sai: <strong id="wrongCount">0</strong></span>
+          <span class="text-slate-500">Chưa làm: <strong id="unansweredCount">299</strong></span>
+        </div>
+      </div>
+      <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden flex">
+        <div id="barCorrect" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+        <div id="barWrong" class="h-full bg-rose-500 transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 grid grid-cols-1 lg:grid-cols-12 gap-4">
+    <!-- Left / Main Quiz Area -->
+    <section class="lg:col-span-8 flex flex-col gap-4">
+      <!-- Retry Wrong Banner -->
+      <div id="retryBanner" class="hidden bg-amber-50 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-700 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="text-xs sm:text-sm font-medium text-amber-900 dark:text-amber-200">
+          ⚠️ Đang ở chế độ <strong>Làm lại chỉ các câu sai</strong> (<span id="retryCount">0</span> câu).
+        </div>
+        <button id="exitRetryBtn" class="px-3 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition">
+          Quay lại toàn bộ đề
+        </button>
+      </div>
+
+      <!-- Single Question View -->
+      <div id="singleViewContainer" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-6">
+        <div id="singleQuestionContent"></div>
+
+        <!-- Navigation Controls -->
+        <div class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <button id="prevBtn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition">
+            ← Câu trước
+          </button>
+          <div class="text-xs text-slate-500 dark:text-slate-400 text-center">
+            Mẹo phím tắt: <kbd class="px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 rounded border border-slate-300 dark:border-slate-700">1</kbd>-<kbd class="px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 rounded border border-slate-300 dark:border-slate-700">4</kbd> chọn đáp án • <kbd class="px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 rounded border border-slate-300 dark:border-slate-700">←</kbd>/<kbd class="px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 rounded border border-slate-300 dark:border-slate-700">→</kbd> chuyển câu
+          </div>
+          <button id="nextBtn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white disabled:opacity-40 disabled:cursor-not-allowed transition shadow-sm">
+            Câu tiếp theo →
+          </button>
+        </div>
+      </div>
+
+      <!-- All Questions View -->
+      <div id="allViewContainer" class="hidden flex flex-col gap-4"></div>
+    </section>
+
+    <!-- Right / Navigator Sidebar -->
+    <aside class="lg:col-span-4">
+      <div class="lg:sticky lg:top-32 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold">Danh sách câu hỏi</h2>
+          <span class="text-[11px] text-slate-500 dark:text-slate-400">Nhấn để chuyển nhanh</span>
+        </div>
+
+        <!-- Filter buttons -->
+        <div class="grid grid-cols-4 gap-1.5" id="filterButtons">
+          <button data-filter="all" class="filter-btn active px-2 py-1.5 rounded-lg text-[11px] font-semibold bg-blue-600 text-white transition">Tất cả</button>
+          <button data-filter="unanswered" class="filter-btn px-2 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Chưa làm</button>
+          <button data-filter="correct" class="filter-btn px-2 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 transition">Đúng</button>
+          <button data-filter="wrong" class="filter-btn px-2 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-rose-700 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition">Sai</button>
+        </div>
+
+        <!-- Legend -->
+        <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-500 dark:text-slate-400">
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-200 dark:bg-slate-700 inline-block"></span> Chưa làm</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span> Đúng</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></span> Sai</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm ring-2 ring-blue-500 inline-block"></span> Đang xem</span>
+        </div>
+
+        <!-- Navigator Grid -->
+        <div id="navigatorGrid" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-6 gap-1.5 max-h-[55vh] overflow-y-auto custom-scroll pr-1"></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Final Report Modal -->
+  <div id="reportModal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-4xl max-h-[90vh] rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-800/60">
+        <div>
+          <h2 class="text-lg font-extrabold">Báo cáo Kết quả Ôn tập ERP</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Tổng hợp điểm số, thống kê theo chương và danh sách các câu làm sai</p>
+        </div>
+        <button id="closeReportBtn" class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 flex items-center justify-center font-bold transition">✕</button>
+      </div>
+
+      <div id="reportBody" class="p-5 overflow-y-auto custom-scroll flex-1 space-y-6"></div>
+
+      <div class="px-5 py-3.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 flex flex-wrap items-center justify-between gap-2">
+        <button id="retryWrongBtn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-amber-600 hover:bg-amber-700 text-white transition disabled:opacity-40 disabled:cursor-not-allowed">
+          Làm lại chỉ các câu sai
+        </button>
+        <div class="flex items-center gap-2">
+          <button id="closeReportBtn2" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 transition">
+            Đóng báo cáo
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Confirm Modal (no window.confirm) -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 max-w-sm w-full p-5">
+      <h3 class="text-base font-bold mb-2" id="confirmTitle">Xác nhận</h3>
+      <p class="text-sm text-slate-600 dark:text-slate-300 mb-5" id="confirmMessage"></p>
+      <div class="flex justify-end gap-2">
+        <button id="confirmCancel" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">Hủy</button>
+        <button id="confirmOk" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+// ==================== VISUAL MOCKUPS FOR PDF DIAGRAMS ====================
+const visuals = {
+  stockOverview: `
+    <div class="my-3 border border-slate-300 dark:border-slate-600 rounded-xl overflow-hidden text-xs sm:text-sm bg-white dark:bg-slate-800 shadow-sm">
+      <div class="bg-slate-200 dark:bg-slate-700 px-3 py-1.5 font-bold text-slate-800 dark:text-slate-100 border-b border-slate-300 dark:border-slate-600">
+        Stock Overview: Basic List
+      </div>
+      <div class="p-3 bg-blue-50/60 dark:bg-slate-900/50 border-b border-slate-200 dark:border-slate-700 grid grid-cols-1 sm:grid-cols-2 gap-1 text-xs">
+        <div><span class="font-semibold">Selection Material:</span> DXTR1000 — Deluxe Touring Bike (black)</div>
+        <div><span class="font-semibold">Material Type:</span> FERT (Finished Product)</div>
+        <div><span class="font-semibold">Unit of Measure:</span> EA (Base Unit of Measure)</div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-slate-100 dark:bg-slate-700/70 border-b border-slate-300 dark:border-slate-600">
+              <th class="px-3 py-1.5 font-semibold">Client / Company Code / Plant / Storage Location / Batch / Special Stock</th>
+              <th class="px-3 py-1.5 font-semibold text-right">Unrestricted use</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-700 font-mono">
+            <tr class="font-bold bg-slate-50 dark:bg-slate-800"><td class="px-3 py-1">Full</td><td class="px-3 py-1 text-right">25,721.000</td></tr>
+            <tr><td class="px-3 py-1 pl-5">DE00 Global Bike Germany GmbH</td><td class="px-3 py-1 text-right">120.000</td></tr>
+            <tr><td class="px-3 py-1 pl-9">HD00 Plant Heidelberg</td><td class="px-3 py-1 text-right">120.000</td></tr>
+            <tr><td class="px-3 py-1 pl-12">FG00 Finished Goods</td><td class="px-3 py-1 text-right">120.000</td></tr>
+            <tr class="bg-yellow-50 dark:bg-yellow-900/20 font-semibold"><td class="px-3 py-1 pl-5">US00 Global Bike Inc.</td><td class="px-3 py-1 text-right">25,601.000</td></tr>
+            <tr><td class="px-3 py-1 pl-9">DL00 Plant Dallas</td><td class="px-3 py-1 text-right">250.000</td></tr>
+            <tr><td class="px-3 py-1 pl-12">FG00 Finished Goods</td><td class="px-3 py-1 text-right">250.000</td></tr>
+            <tr class="bg-yellow-50 dark:bg-yellow-900/20 font-semibold"><td class="px-3 py-1 pl-9">MI00 DC Miami</td><td class="px-3 py-1 text-right">25,351.000</td></tr>
+            <tr class="bg-yellow-50 dark:bg-yellow-900/20 font-semibold"><td class="px-3 py-1 pl-12">FG00 Finished Goods</td><td class="px-3 py-1 text-right">25,351.000</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `,
+  createTradingGoods: `
+    <div class="my-3 space-y-3">
+      <div class="sap-window max-w-md shadow-sm">
+        <div class="sap-titlebar">Organizational Levels</div>
+        <div class="p-3 bg-white text-xs space-y-1.5">
+          <div class="font-semibold text-slate-700 border-b pb-1 mb-2">Organizational levels</div>
+          <div class="grid grid-cols-2 gap-1 items-center"><label>Plant</label><span class="border border-slate-400 px-2 py-0.5 bg-slate-50 font-mono font-bold">MI00</span></div>
+          <div class="grid grid-cols-2 gap-1 items-center"><label>Stor. location</label><span class="border border-slate-400 px-2 py-0.5 bg-slate-50 font-mono font-bold">TG00</span></div>
+          <div class="grid grid-cols-2 gap-1 items-center"><label>Sales Org.</label><span class="border border-slate-400 px-2 py-0.5 bg-slate-50 font-mono font-bold">UE00</span></div>
+          <div class="grid grid-cols-2 gap-1 items-center"><label>Distr. Channel</label><span class="border border-slate-400 px-2 py-0.5 bg-slate-50 font-mono font-bold">WH</span></div>
+        </div>
+      </div>
+      <div class="sap-window shadow-sm">
+        <div class="sap-titlebar">Create Trading Goods CHLO397</div>
+        <div class="px-2 pt-2 flex flex-wrap gap-1 border-b border-slate-400 bg-[#d7e3ef]">
+          <span class="sap-tab active">Basic data 1</span>
+          <span class="sap-tab">Basic data 2</span>
+          <span class="sap-tab">Sales: sales org. 1</span>
+          <span class="sap-tab">Sales: sales org. 2</span>
+        </div>
+        <div class="p-3 bg-white text-xs space-y-2">
+          <div class="flex items-center gap-2"><span class="font-semibold w-24">Material</span><span class="border border-slate-400 px-2 py-0.5 font-mono">CHLO397</span></div>
+          <div class="border border-slate-300 rounded p-2 bg-slate-50">
+            <div class="font-bold text-slate-700 mb-1.5">General Data</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div class="flex items-center gap-2"><span class="w-32">Base Unit of Measure</span><span class="border border-slate-400 px-2 py-0.5 bg-white font-mono">✓</span></div>
+              <div class="flex items-center gap-2"><span class="w-28">Material Group</span><span class="border border-red-400 px-2 py-0.5 bg-yellow-100 font-mono font-bold">UTIL</span></div>
+              <div class="flex items-center gap-2"><span class="w-32">Old material number</span><span class="border border-slate-300 px-2 py-0.5 bg-white w-20 h-5"></span></div>
+              <div class="flex items-center gap-2"><span class="w-28">Ext. Matl Group</span><span class="border border-slate-300 px-2 py-0.5 bg-white w-20 h-5"></span></div>
+              <div class="flex items-center gap-2"><span class="w-32 font-bold">Division</span><span class="border border-slate-400 px-2 py-0.5 bg-white font-mono font-bold">AS</span></div>
+              <div class="flex items-center gap-2"><span class="w-28">Lab/Office</span><span class="border border-slate-300 px-2 py-0.5 bg-white w-20 h-5"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `,
+  flowFulfillment: `
+    <div class="my-3 p-3 bg-blue-50/70 dark:bg-slate-800/80 border border-blue-200 dark:border-slate-700 rounded-xl overflow-x-auto">
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-1 min-w-max">
+        ${[
+          ['Sales', 'Receive customer purchase order'],
+          ['Sales', 'Create sales order'],
+          ['Warehouse', 'Prepare shipment (pick and pack)'],
+          ['Warehouse', 'Send shipment (ship)'],
+          ['Accounting', 'Create and send invoice'],
+          ['Accounting', 'Receive payment']
+        ].map((s, idx, arr) => `
+          <div class="flex flex-col sm:flex-row items-center ${idx < arr.length - 1 ? 'flow-arrow' : ''}">
+            <div class="w-28 rounded-lg border border-blue-400 bg-white dark:bg-slate-900 shadow-sm text-center p-2">
+              <div class="text-[10px] font-bold uppercase text-blue-600 dark:text-blue-400">${s[0]}</div>
+              <div class="text-[11px] font-medium leading-tight mt-0.5">${s[1]}</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `,
+  flowProcurement: `
+    <div class="my-3 p-3 bg-emerald-50/70 dark:bg-slate-800/80 border border-emerald-200 dark:border-slate-700 rounded-xl overflow-x-auto">
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-1 min-w-max">
+        ${[
+          ['Warehouse', 'Create purchase requisition'],
+          ['Purchasing', 'Create and send purchase order'],
+          ['Warehouse', 'Receive materials'],
+          ['Accounting', 'Receive invoice'],
+          ['Accounting', 'Send payment']
+        ].map((s, idx, arr) => `
+          <div class="flex flex-col sm:flex-row items-center ${idx < arr.length - 1 ? 'flow-arrow' : ''}">
+            <div class="w-32 rounded-lg border border-emerald-400 bg-white dark:bg-slate-900 shadow-sm text-center p-2">
+              <div class="text-[10px] font-bold uppercase text-emerald-600 dark:text-emerald-400">${s[0]}</div>
+              <div class="text-[11px] font-medium leading-tight mt-0.5">${s[1]}</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `,
+  flowProduction: `
+    <div class="my-3 p-3 bg-amber-50/70 dark:bg-slate-800/80 border border-amber-200 dark:border-slate-700 rounded-xl overflow-x-auto">
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-1 min-w-max">
+        ${[
+          ['Warehouse', 'Request production'],
+          ['Production', 'Authorize production'],
+          ['Warehouse', 'Issue raw materials'],
+          ['Production', 'Create product'],
+          ['Warehouse', 'Receive finished goods']
+        ].map((s, idx, arr) => `
+          <div class="flex flex-col sm:flex-row items-center ${idx < arr.length - 1 ? 'flow-arrow' : ''}">
+            <div class="w-32 rounded-lg border border-amber-400 bg-white dark:bg-slate-900 shadow-sm text-center p-2">
+              <div class="text-[10px] font-bold uppercase text-amber-600 dark:text-amber-400">${s[0]}</div>
+              <div class="text-[11px] font-medium leading-tight mt-0.5">${s[1]}</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `,
+  flowAsset: `
+    <div class="my-3 p-3 bg-purple-50/70 dark:bg-slate-800/80 border border-purple-200 dark:border-slate-700 rounded-xl overflow-x-auto">
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-1 min-w-max">
+        ${[
+          ['Production', 'Request maintenance'],
+          ['Production', 'Authorize maintenance'],
+          ['Production', 'Perform maintenance'],
+          ['Accounting', 'Settlement']
+        ].map((s, idx, arr) => `
+          <div class="flex flex-col sm:flex-row items-center ${idx < arr.length - 1 ? 'flow-arrow' : ''}">
+            <div class="w-32 rounded-lg border border-purple-400 bg-white dark:bg-slate-900 shadow-sm text-center p-2">
+              <div class="text-[10px] font-bold uppercase text-purple-600 dark:text-purple-400">${s[0]}</div>
+              <div class="text-[11px] font-medium leading-tight mt-0.5">${s[1]}</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `,
+  flowProcurement2: `
+    <div class="my-3 p-3 bg-emerald-50/70 dark:bg-slate-800/80 border border-emerald-200 dark:border-slate-700 rounded-xl overflow-x-auto">
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-1 min-w-max">
+        ${[
+          'Create Purchase Requisition',
+          'Create & Send Purchase Order (PO)',
+          'Receive Goods',
+          'Receive Invoice From Supplier',
+          'Send Payment To Supplier'
+        ].map((s, idx, arr) => `
+          <div class="flex flex-col sm:flex-row items-center ${idx < arr.length - 1 ? 'flow-arrow' : ''}">
+            <div class="w-32 rounded-lg border border-emerald-400 bg-white dark:bg-slate-900 shadow-sm text-center p-2 text-[11px] font-semibold">
+              ${s}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `,
+  flowFulfillment2: `
+    <div class="my-3 p-3 bg-blue-50/70 dark:bg-slate-800/80 border border-blue-200 dark:border-slate-700 rounded-xl overflow-x-auto">
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-1 min-w-max">
+        ${[
+          'Receive Customer Order',
+          'Prepare Shipment',
+          'Send Shipment',
+          'Send Invoice To Customer',
+          'Receive Payment'
+        ].map((s, idx, arr) => `
+          <div class="flex flex-col sm:flex-row items-center ${idx < arr.length - 1 ? 'flow-arrow' : ''}">
+            <div class="w-32 rounded-lg border border-blue-400 bg-white dark:bg-slate-900 shadow-sm text-center p-2 text-[11px] font-semibold">
+              ${s}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `,
+  purchaseOrder: `
+    <div class="my-3 bg-white dark:bg-slate-900 border-2 border-slate-300 dark:border-slate-600 rounded-xl p-4 text-xs shadow-sm text-slate-800 dark:text-slate-100">
+      <div class="flex flex-wrap justify-between items-start gap-2 border-b border-slate-300 dark:border-slate-700 pb-2 mb-3">
+        <div>
+          <div class="font-bold text-sm">Global Bicycle Incorporated</div>
+          <div>5215 N. O'Conner Blvd., Dallas, Texas, 75039</div>
+          <div class="text-[11px] text-slate-500">Phone: +1.972.555.2000 • Fax: +1.972.555.2001</div>
+        </div>
+        <div class="text-right">
+          <div class="font-extrabold text-base text-blue-700 dark:text-blue-400">PURCHASE ORDER</div>
+          <div class="font-semibold">Purchase Order Number: 4546</div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3 text-[11px]">
+        <div class="p-2 bg-slate-50 dark:bg-slate-800 rounded">
+          <div class="font-bold text-blue-700 dark:text-blue-400">TO:</div>
+          <div>Olympic Protective Gear</div>
+          <div>2100 Summit Boulevard, Atlanta, GA, 30319</div>
+        </div>
+        <div class="p-2 bg-slate-50 dark:bg-slate-800 rounded">
+          <div class="font-bold text-blue-700 dark:text-blue-400">SHIP TO:</div>
+          <div>GBI San Diego Distribution Center</div>
+          <div>150 Spear Street, San Diego, 94105 (+1.415.555.7700)</div>
+        </div>
+      </div>
+      <div class="overflow-x-auto mb-3">
+        <table class="w-full text-center border-collapse border border-slate-300 dark:border-slate-700 text-[11px]">
+          <thead class="bg-blue-700 text-white">
+            <tr>
+              <th class="p-1.5 border border-blue-600">PO #</th>
+              <th class="p-1.5 border border-blue-600">P.O. Date</th>
+              <th class="p-1.5 border border-blue-600">Delivery Date</th>
+              <th class="p-1.5 border border-blue-600">Shipped VIA</th>
+              <th class="p-1.5 border border-blue-600">F.O.B. Point</th>
+              <th class="p-1.5 border border-blue-600">Payment Terms</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="p-1.5 border border-slate-300 dark:border-slate-700 font-semibold">4546</td>
+              <td class="p-1.5 border border-slate-300 dark:border-slate-700">July 11, 2009</td>
+              <td class="p-1.5 border border-slate-300 dark:border-slate-700">July 27, 2009</td>
+              <td class="p-1.5 border border-slate-300 dark:border-slate-700">Ground</td>
+              <td class="p-1.5 border border-slate-300 dark:border-slate-700 font-semibold">Destination</td>
+              <td class="p-1.5 border border-slate-300 dark:border-slate-700 font-semibold">Net 30</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse border border-slate-300 dark:border-slate-700 text-[11px]">
+          <thead class="bg-blue-700 text-white">
+            <tr>
+              <th class="p-1.5 border border-blue-600">Quantity</th>
+              <th class="p-1.5 border border-blue-600">Material #</th>
+              <th class="p-1.5 border border-blue-600 text-left">Material Description</th>
+              <th class="p-1.5 border border-blue-600">Unit Type</th>
+              <th class="p-1.5 border border-blue-600 text-right">Unit Price</th>
+              <th class="p-1.5 border border-blue-600 text-right">Item Total</th>
+            </tr>
+          </thead>
+          <tbody class="font-mono">
+            <tr><td class="p-1.5 border text-center">100</td><td class="p-1.5 border text-center">KPAD1000</td><td class="p-1.5 border">Knee Pads</td><td class="p-1.5 border text-center">Each</td><td class="p-1.5 border text-right">37.50</td><td class="p-1.5 border text-right">3,750.00</td></tr>
+            <tr><td class="p-1.5 border text-center">100</td><td class="p-1.5 border text-center">EPAD1000</td><td class="p-1.5 border">Elbow Pads</td><td class="p-1.5 border text-center">Each</td><td class="p-1.5 border text-right">37.50</td><td class="p-1.5 border text-right">3,750.00</td></tr>
+            <tr><td class="p-1.5 border text-center">50</td><td class="p-1.5 border text-center">OHMT1000</td><td class="p-1.5 border">Off-road Helmets</td><td class="p-1.5 border text-center">Each</td><td class="p-1.5 border text-right">25.00</td><td class="p-1.5 border text-right">1,250.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="flex justify-end mt-2 text-[11px] font-mono">
+        <div class="w-52 space-y-0.5">
+          <div class="flex justify-between"><span>SUBTOTAL</span><span>$8,750.00</span></div>
+          <div class="flex justify-between"><span>SALES TAX</span><span>Exempt</span></div>
+          <div class="flex justify-between"><span>SHIPPING &amp; HANDLING</span><span>Included</span></div>
+          <div class="flex justify-between"><span>OTHER</span><span>N/A</span></div>
+          <div class="flex justify-between font-bold border-t border-slate-400 pt-0.5 text-blue-700 dark:text-blue-400"><span>ORDER TOTAL</span><span>$8,750.00</span></div>
+        </div>
+      </div>
+      <div class="text-[10px] text-slate-500 mt-1 italic">Figure 2-11: Purchase order</div>
+    </div>
+  `,
+  workCenter: `
+    <div class="my-3 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+      <div class="border border-blue-300 dark:border-blue-700 rounded-lg p-2.5 bg-blue-50/50 dark:bg-slate-800"><div class="font-bold text-blue-800 dark:text-blue-300 mb-1">Basic data</div><ul class="list-disc pl-4 space-y-0.5"><li>Name and description</li><li>Person responsible</li><li>Task list usage</li><li>Standard value key</li></ul></div>
+      <div class="border border-blue-300 dark:border-blue-700 rounded-lg p-2.5 bg-blue-50/50 dark:bg-slate-800"><div class="font-bold text-blue-800 dark:text-blue-300 mb-1">Capacities</div><ul class="list-disc pl-4 space-y-0.5"><li>Available capacity</li><li>Formula key</li></ul></div>
+      <div class="border border-blue-300 dark:border-blue-700 rounded-lg p-2.5 bg-blue-50/50 dark:bg-slate-800"><div class="font-bold text-blue-800 dark:text-blue-300 mb-1">Default values</div><ul class="list-disc pl-4 space-y-0.5"><li>Control key</li><li>Standard text key</li><li>Wage data</li></ul></div>
+      <div class="border border-blue-300 dark:border-blue-700 rounded-lg p-2.5 bg-blue-50/50 dark:bg-slate-800"><div class="font-bold text-blue-800 dark:text-blue-300 mb-1">Scheduling</div><ul class="list-disc pl-4 space-y-0.5"><li>Scheduling basis</li><li>Formula key</li></ul></div>
+      <div class="border border-blue-300 dark:border-blue-700 rounded-lg p-2.5 bg-blue-50/50 dark:bg-slate-800"><div class="font-bold text-blue-800 dark:text-blue-300 mb-1">Cost center</div><ul class="list-disc pl-4 space-y-0.5"><li>Cost center</li><li>Activity types</li><li>Formula key</li></ul></div>
+      <div class="border border-blue-300 dark:border-blue-700 rounded-lg p-2.5 bg-blue-50/50 dark:bg-slate-800"><div class="font-bold text-blue-800 dark:text-blue-300 mb-1">HR Assignment</div><ul class="list-disc pl-4 space-y-0.5"><li>People</li><li>Positions</li><li>Qualifications</li></ul></div>
+    </div>
+  `,
+  routingTable: `
+    <div class="my-3 border border-slate-300 dark:border-slate-600 rounded-xl overflow-hidden text-xs bg-white dark:bg-slate-900 shadow-sm">
+      <div class="bg-slate-100 dark:bg-slate-800 px-3 py-2 flex flex-wrap justify-between gap-2 font-semibold border-b border-slate-300 dark:border-slate-700">
+        <span>Material Name: Touring aluminum wheel assembly</span>
+        <span>Material number: TRWA1000</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-blue-700 text-white text-[11px]">
+            <tr>
+              <th class="p-2 border border-blue-600">Op. no.</th>
+              <th class="p-2 border border-blue-600">Work center</th>
+              <th class="p-2 border border-blue-600">Setup time (min)</th>
+              <th class="p-2 border border-blue-600">Processing time (min)</th>
+              <th class="p-2 border border-blue-600">Operation</th>
+              <th class="p-2 border border-blue-600">Materials allocated</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-700 text-[11px]">
+            <tr><td class="p-2 font-mono">10</td><td class="p-2 font-mono">ASSY1000</td><td class="p-2 text-center">0</td><td class="p-2">5 per 50</td><td class="p-2">Stage material</td><td class="p-2">Touring tire, touring tube, touring aluminum wheel, hex nut 5 mm, lock washer 5 mm, socket head bolt 5×20 mm</td></tr>
+            <tr><td class="p-2 font-mono">20</td><td class="p-2 font-mono">ASSY1000</td><td class="p-2 text-center">0</td><td class="p-2">3 per wheel</td><td class="p-2">Assemble components</td><td class="p-2">Touring tire, touring tube, touring aluminum wheel, hex nut 5 mm, lock washer 5 mm, socket head bolt 5×20 mm</td></tr>
+            <tr><td class="p-2 font-mono">30</td><td class="p-2 font-mono">ASSY1000</td><td class="p-2 text-center">0</td><td class="p-2">5 per 50</td><td class="p-2">Move to storage</td><td class="p-2">Wheel assembly</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `,
+  ttdo151: `
+    <div class="my-3 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+      <div class="rounded-lg border border-blue-300 bg-blue-50 dark:bg-slate-800 p-2"><div class="font-bold bg-blue-600 text-white px-2 py-0.5 rounded mb-1.5">Triggers</div><ul class="list-disc pl-4 space-y-0.5"><li>Activity in another process</li><li>Need for materials</li></ul></div>
+      <div class="rounded-lg border border-blue-300 bg-blue-50 dark:bg-slate-800 p-2"><div class="font-bold bg-blue-600 text-white px-2 py-0.5 rounded mb-1.5">Data</div><ul class="list-disc pl-4 space-y-0.5"><li>Organizational data</li><li>Master data</li><li>User input</li></ul></div>
+      <div class="rounded-lg border border-blue-300 bg-blue-50 dark:bg-slate-800 p-2"><div class="font-bold bg-blue-600 text-white px-2 py-0.5 rounded mb-1.5">Tasks</div><ul class="list-disc pl-4 space-y-0.5"><li>Create planned order</li></ul></div>
+      <div class="rounded-lg border border-blue-300 bg-blue-50 dark:bg-slate-800 p-2"><div class="font-bold bg-blue-600 text-white px-2 py-0.5 rounded mb-1.5">Outcomes</div><ul class="list-disc pl-4 space-y-0.5"><li>Planned order</li></ul></div>
+    </div>
+  `,
+  ttdo157: `
+    <div class="my-3 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+      <div class="rounded-lg border border-blue-300 bg-blue-50 dark:bg-slate-800 p-2"><div class="font-bold bg-blue-600 text-white px-2 py-0.5 rounded mb-1.5">Triggers</div><ul class="list-disc pl-4 space-y-0.5"><li>Planned order</li><li>Need for materials</li></ul></div>
+      <div class="rounded-lg border border-blue-300 bg-blue-50 dark:bg-slate-800 p-2"><div class="font-bold bg-blue-600 text-white px-2 py-0.5 rounded mb-1.5">Data</div><ul class="list-disc pl-4 space-y-0.5"><li>Organizational data</li><li>Master data</li><li>User input</li></ul></div>
+      <div class="rounded-lg border border-blue-300 bg-blue-50 dark:bg-slate-800 p-2"><div class="font-bold bg-blue-600 text-white px-2 py-0.5 rounded mb-1.5">Tasks</div><ul class="list-disc pl-4 space-y-0.5"><li>Create production order</li><li>Routing selection</li><li>BOM selection</li><li>Component assignment</li><li>PRT assignment</li></ul></div>
+      <div class="rounded-lg border border-blue-300 bg-blue-50 dark:bg-slate-800 p-2"><div class="font-bold bg-blue-600 text-white px-2 py-0.5 rounded mb-1.5">Outcomes</div><ul class="list-disc pl-4 space-y-0.5"><li>Scheduling</li><li>Availability checks</li><li>Reservations</li><li>Preliminary costing</li><li>Purchase requisitions</li></ul></div>
+    </div>
+  `,
+  data158: `
+    <div class="my-3 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+      <div class="rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 p-2"><div class="font-bold text-blue-700 dark:text-blue-400 mb-1">Organizational data</div><ul class="list-disc pl-4"><li>Client</li><li>Company code</li><li>Plant</li><li>Storage location</li></ul></div>
+      <div class="rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 p-2"><div class="font-bold text-blue-700 dark:text-blue-400 mb-1">User input</div><ul class="list-disc pl-4"><li>Order type</li><li>Procurement type</li><li>Material number</li><li>Quantity</li><li>Dates (start or finish)</li></ul></div>
+      <div class="rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 p-2"><div class="font-bold text-blue-700 dark:text-blue-400 mb-1">Master data</div><ul class="list-disc pl-4"><li>Material master</li><li>Bill of materials</li><li>Routing</li><li>Work center</li><li>PRTs</li></ul></div>
+      <div class="rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 p-2"><div class="font-bold text-blue-700 dark:text-blue-400 mb-1">Planned order</div><ul class="list-disc pl-4"><li>Material</li><li>Quantity</li><li>Dates</li></ul></div>
+    </div>
+  `,
+  data159: `
+    <div class="my-3 grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+      <div class="rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 p-2"><div class="font-bold text-blue-700 dark:text-blue-400 mb-1">Organizational data</div><ul class="list-disc pl-4"><li>Client</li><li>Company code</li><li>Plant</li><li>Storage location</li></ul></div>
+      <div class="rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 p-2"><div class="font-bold text-blue-700 dark:text-blue-400 mb-1">Master data</div><ul class="list-disc pl-4"><li>Material master</li><li>Bill of materials</li><li>Routings</li></ul></div>
+      <div class="rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 p-2"><div class="font-bold text-blue-700 dark:text-blue-400 mb-1">User input</div><ul class="list-disc pl-4"><li>Order type</li><li>Procurement type</li><li>Material number</li><li>Quantity</li><li>Dates (start or finish)</li></ul></div>
+    </div>
+  `,
+  prodOrderStruct161: `
+    <div class="my-3 grid grid-cols-2 sm:grid-cols-5 gap-2 text-[11px]">
+      <div class="border border-blue-300 dark:border-blue-700 rounded p-2 bg-blue-50/40 dark:bg-slate-800"><b>Header</b><br>• Order number<br>• Plant<br>• Scheduler<br>• Status</div>
+      <div class="border border-blue-300 dark:border-blue-700 rounded p-2 bg-blue-50/40 dark:bg-slate-800"><b>Operations</b><br>• Work center<br>• Control keys<br>• Standard values</div>
+      <div class="border border-blue-300 dark:border-blue-700 rounded p-2 bg-blue-50/40 dark:bg-slate-800"><b>Sequences</b><br>• Standard<br>• Alternate<br>• Parallel</div>
+      <div class="border border-blue-300 dark:border-blue-700 rounded p-2 bg-blue-50/40 dark:bg-slate-800"><b>Capacity splits</b><br>• Machine<br>• Person</div>
+      <div class="border border-blue-300 dark:border-blue-700 rounded p-2 bg-blue-50/40 dark:bg-slate-800"><b>Components</b><br>• Material number<br>• Quantity</div>
+      <div class="border border-blue-300 dark:border-blue-700 rounded p-2 bg-blue-50/40 dark:bg-slate-800"><b>Trigger points</b><br>• Functions</div>
+      <div class="border border-blue-300 dark:border-blue-700 rounded p-2 bg-blue-50/40 dark:bg-slate-800"><b>PRTs</b><br>• PRT number<br>• Quantity</div>
+      <div class="border border-blue-300 dark:border-blue-700 rounded p-2 bg-blue-50/40 dark:bg-slate-800"><b>Costs</b><br>• Planned<br>• Actual</div>
+      <div class="border border-blue-300 dark:border-blue-700 rounded p-2 bg-blue-50/40 dark:bg-slate-800"><b>Settlement rule</b><br>• Settlement profile<br>• Settlement receiver</div>
+      <div class="border border-blue-300 dark:border-blue-700 rounded p-2 bg-blue-50/40 dark:bg-slate-800"><b>Document link / Confirmations</b><br>• Doc number &amp; type<br>• Quantities &amp; Times</div>
+    </div>
+  `,
+  costEst172: `
+    <div class="my-3 p-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 text-xs font-mono space-y-1">
+      <div>• Material (RM $350 + SFG $230) × 25 = <strong>$14,500</strong></div>
+      <div>• Labor 30 min. @ $50/hr × 25 = <strong>$625</strong></div>
+      <div class="border-t border-slate-400 pt-1 font-bold text-blue-700 dark:text-blue-400">• Total planned direct cost = $15,125</div>
+      <div class="text-[10px] font-sans italic text-slate-500">Figure 6-22: Production cost estimates for men's off-road bike</div>
+    </div>
+  `,
+  ttdo174: `
+    <div class="my-3 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+      <div class="rounded-lg border border-blue-300 bg-blue-50 dark:bg-slate-800 p-2"><div class="font-bold bg-blue-600 text-white px-2 py-0.5 rounded mb-1.5">Triggers</div><ul class="list-disc pl-4"><li>Order release</li></ul></div>
+      <div class="rounded-lg border border-blue-300 bg-blue-50 dark:bg-slate-800 p-2"><div class="font-bold bg-blue-600 text-white px-2 py-0.5 rounded mb-1.5">Data</div><ul class="list-disc pl-4"><li>Organizational data</li><li>Master data</li><li>User input</li></ul></div>
+      <div class="rounded-lg border border-blue-300 bg-blue-50 dark:bg-slate-800 p-2"><div class="font-bold bg-blue-600 text-white px-2 py-0.5 rounded mb-1.5">Tasks</div><ul class="list-disc pl-4"><li>Material staging</li><li>Goods issue</li></ul></div>
+      <div class="rounded-lg border border-blue-300 bg-blue-50 dark:bg-slate-800 p-2"><div class="font-bold bg-blue-600 text-white px-2 py-0.5 rounded mb-1.5">Outcomes</div><ul class="list-disc pl-4"><li>Material, FI, CO documents</li><li>Material master updated</li><li>GL accounts updated</li><li>Material reservations updated</li><li>Actual costs updated</li></ul></div>
+    </div>
+  `,
+  data175: `
+    <div class="my-3 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+      <div class="rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 p-2"><b>Organizational data</b><br>• Client<br>• Company code<br>• Plant<br>• Storage location</div>
+      <div class="rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 p-2"><b>User input</b><br>• Production order number<br>• Quantities<br>• Dates<br>• Storage locations</div>
+      <div class="rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 p-2"><b>Production order</b><br>• Components<br>• Quantities<br>• Reservations<br>• Status</div>
+      <div class="rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 p-2"><b>Master data</b><br>• Material master</div>
+    </div>
+  `,
+  acct179: `
+    <div class="my-3 space-y-2 text-xs">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 font-mono">
+        <div class="border rounded p-2 bg-white dark:bg-slate-900">
+          <div class="font-bold border-b pb-0.5 mb-1">Inventory-RM (200000)</div>
+          <div class="flex justify-between"><span>Debit</span><span>Credit: 9,237.50</span></div>
+        </div>
+        <div class="border rounded p-2 bg-white dark:bg-slate-900">
+          <div class="font-bold border-b pb-0.5 mb-1">RM Consumption expense (720000)</div>
+          <div class="flex justify-between"><span>Debit: 9,237.50</span><span>Credit</span></div>
+        </div>
+        <div class="border rounded p-2 bg-white dark:bg-slate-900">
+          <div class="font-bold border-b pb-0.5 mb-1">Inventory-SFG (200300)</div>
+          <div class="flex justify-between"><span>Debit</span><span>Credit: 5,750.00</span></div>
+        </div>
+        <div class="border rounded p-2 bg-white dark:bg-slate-900">
+          <div class="font-bold border-b pb-0.5 mb-1">SFG Consumption expense (720300)</div>
+          <div class="flex justify-between"><span>Debit: 5,750.00</span><span>Credit</span></div>
+        </div>
+      </div>
+      <div class="text-[11px] font-semibold">Actual costs per bike: RM $369.50 | SFG $230.00</div>
+      <table class="w-full border border-slate-300 dark:border-slate-700 text-center font-mono text-[11px]">
+        <thead class="bg-slate-100 dark:bg-slate-800"><tr><th class="p-1 border">Production order</th><th class="p-1 border">Planned</th><th class="p-1 border">Actual (debit)</th><th class="p-1 border">Target (credit)</th><th class="p-1 border">Variance</th></tr></thead>
+        <tbody>
+          <tr><td class="p-1 border font-bold">Material</td><td class="p-1 border">$14,500.00</td><td class="p-1 border">$14,987.50</td><td class="p-1 border"></td><td class="p-1 border"></td></tr>
+          <tr><td class="p-1 border font-bold">Labor</td><td class="p-1 border">$625.00</td><td class="p-1 border"></td><td class="p-1 border"></td><td class="p-1 border"></td></tr>
+          <tr class="font-bold"><td class="p-1 border">Total</td><td class="p-1 border">$15,125.00</td><td class="p-1 border"></td><td class="p-1 border"></td><td class="p-1 border"></td></tr>
+        </tbody>
+      </table>
+    </div>
+  `,
+  acct183: `
+    <div class="my-3 space-y-2 text-xs">
+      <div class="border rounded p-2 bg-amber-50 dark:bg-slate-800">
+        <b>Work center (cost center) — Actual labor:</b> Total order: 775 minutes • Per bike: 31 • Pay rate: $50 • Labor cost: <b>$645.83</b> (Accumulated when incurred)
+      </div>
+      <table class="w-full border border-slate-300 dark:border-slate-700 text-center font-mono text-[11px]">
+        <thead class="bg-slate-100 dark:bg-slate-800"><tr><th class="p-1 border">Production order</th><th class="p-1 border">Planned</th><th class="p-1 border">Actual (debit)</th><th class="p-1 border">Target (credit)</th><th class="p-1 border">Variance</th></tr></thead>
+        <tbody>
+          <tr><td class="p-1 border font-bold">Material</td><td class="p-1 border">$14,500.00</td><td class="p-1 border">$14,987.50</td><td class="p-1 border"></td><td class="p-1 border"></td></tr>
+          <tr><td class="p-1 border font-bold">Labor</td><td class="p-1 border">$625.00</td><td class="p-1 border">$645.83</td><td class="p-1 border"></td><td class="p-1 border"></td></tr>
+          <tr class="font-bold"><td class="p-1 border">Total</td><td class="p-1 border">$15,125.00</td><td class="p-1 border">$15,633.33</td><td class="p-1 border"></td><td class="p-1 border"></td></tr>
+        </tbody>
+      </table>
+    </div>
+  `,
+  ttdo185: `
+    <div class="my-3 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+      <div class="rounded-lg border border-blue-300 bg-blue-50 dark:bg-slate-800 p-2"><div class="font-bold bg-blue-600 text-white px-2 py-0.5 rounded mb-1.5">Triggers</div><ul class="list-disc pl-4"><li>Confirmation</li><li>Transfer requirement</li></ul></div>
+      <div class="rounded-lg border border-blue-300 bg-blue-50 dark:bg-slate-800 p-2"><div class="font-bold bg-blue-600 text-white px-2 py-0.5 rounded mb-1.5">Data</div><ul class="list-disc pl-4"><li>Organizational data</li><li>Master data</li><li>User input</li></ul></div>
+      <div class="rounded-lg border border-blue-300 bg-blue-50 dark:bg-slate-800 p-2"><div class="font-bold bg-blue-600 text-white px-2 py-0.5 rounded mb-1.5">Tasks</div><ul class="list-disc pl-4"><li>Receive goods into inventory</li></ul></div>
+      <div class="rounded-lg border border-blue-300 bg-blue-50 dark:bg-slate-800 p-2"><div class="font-bold bg-blue-600 text-white px-2 py-0.5 rounded mb-1.5">Outcomes</div><ul class="list-disc pl-4"><li>Material, FI, CO documents</li><li>Update material master</li><li>Update GL accounts</li><li>Update production order</li><li>Update actual costs</li></ul></div>
+    </div>
+  `,
+  acct187: `
+    <div class="my-3 space-y-2 text-xs">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 font-mono">
+        <div class="border rounded p-2 bg-white dark:bg-slate-900">
+          <div class="font-bold border-b pb-0.5 mb-1">Inventory-FG (200100)</div>
+          <div class="flex justify-between"><span>Debit: 15,125.00</span><span>Credit</span></div>
+        </div>
+        <div class="border rounded p-2 bg-white dark:bg-slate-900">
+          <div class="font-bold border-b pb-0.5 mb-1">Mfg. output settlement (741600)</div>
+          <div class="flex justify-between"><span>Debit</span><span>Credit: 15,125.00</span></div>
+        </div>
+      </div>
+      <table class="w-full border border-slate-300 dark:border-slate-700 text-center font-mono text-[11px]">
+        <thead class="bg-slate-100 dark:bg-slate-800"><tr><th class="p-1 border">Production order</th><th class="p-1 border">Planned</th><th class="p-1 border">Actual (debit)</th><th class="p-1 border">Target (credit)</th><th class="p-1 border">Variance (d-c)</th></tr></thead>
+        <tbody>
+          <tr><td class="p-1 border font-bold">Material</td><td class="p-1 border">$14,500.00</td><td class="p-1 border">$14,987.50</td><td class="p-1 border">$14,500.00</td><td class="p-1 border">$487.50</td></tr>
+          <tr><td class="p-1 border font-bold">Labor</td><td class="p-1 border">$625.00</td><td class="p-1 border">$645.83</td><td class="p-1 border">$625.00</td><td class="p-1 border">$20.83</td></tr>
+          <tr class="font-bold"><td class="p-1 border">Total</td><td class="p-1 border">$15,125.00</td><td class="p-1 border">$15,633.33</td><td class="p-1 border">$15,125.00</td><td class="p-1 border">$508.33</td></tr>
+        </tbody>
+      </table>
+    </div>
+  `,
+  sop195: `
+    <div class="my-3 sap-window shadow-sm">
+      <div class="sap-titlebar">Change Rough-Cut Plan</div>
+      <div class="p-3 bg-white text-xs space-y-2">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-1">
+          <div><b>Product group:</b> PG-DXTR000 (Deluxe Touring Bicycle)</div>
+          <div><b>Plant:</b> DL00</div>
+          <div><b>Version:</b> A00 (Active version)</div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full border border-slate-300 text-center font-mono text-[11px]">
+            <thead class="bg-slate-200">
+              <tr><th class="p-1 border">SOP Plan</th><th class="p-1 border">Un</th><th class="p-1 border">07/2014</th><th class="p-1 border">08/2014</th><th class="p-1 border">09/2014</th><th class="p-1 border">10/2014</th><th class="p-1 border">11/2014</th><th class="p-1 border">12/2014</th><th class="p-1 border">01/2015</th><th class="p-1 border">02/2015</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="p-1 border font-bold text-left">Sales</td><td class="p-1 border">EA</td><td class="p-1 border">336</td><td class="p-1 border">306</td><td class="p-1 border">344</td><td class="p-1 border">431</td><td class="p-1 border">391</td><td class="p-1 border">346</td><td class="p-1 border">382</td><td class="p-1 border">394</td></tr>
+              <tr><td class="p-1 border font-bold text-left">Production</td><td class="p-1 border">EA</td><td class="p-1 border"></td><td class="p-1 border"></td><td class="p-1 border"></td><td class="p-1 border"></td><td class="p-1 border"></td><td class="p-1 border"></td><td class="p-1 border"></td><td class="p-1 border"></td></tr>
+              <tr class="text-rose-700 font-bold"><td class="p-1 border text-left">Stock level</td><td class="p-1 border">EA</td><td class="p-1 border">-596</td><td class="p-1 border">-940</td><td class="p-1 border">-1322</td><td class="p-1 border">-1668</td><td class="p-1 border">-2004</td><td class="p-1 border">-2395</td><td class="p-1 border">-2826</td><td class="p-1 border">-3220</td></tr>
+              <tr><td class="p-1 border text-left">Target days' supply</td><td class="p-1 border"></td><td class="p-1 border">5</td><td class="p-1 border">5</td><td class="p-1 border">5</td><td class="p-1 border">5</td><td class="p-1 border">5</td><td class="p-1 border">5</td><td class="p-1 border">5</td><td class="p-1 border">5</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  `,
+  pir199: `
+    <div class="my-3 sap-window shadow-sm">
+      <div class="sap-titlebar">Demand Management Table — PG-DXTR000 (06/01/2014 – 07/28/2015)</div>
+      <div class="p-2 bg-white overflow-x-auto">
+        <table class="w-full border border-slate-300 text-center font-mono text-[11px]">
+          <thead class="bg-slate-200">
+            <tr><th class="p-1 border">Material</th><th class="p-1 border">Plant</th><th class="p-1 border">Un</th><th class="p-1 border">06/2014</th><th class="p-1 border">07/2014</th><th class="p-1 border">08/2014</th><th class="p-1 border">09/2014</th><th class="p-1 border">10/2014</th><th class="p-1 border">11/2014</th><th class="p-1 border">12/2014</th><th class="p-1 border">01/2015</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="p-1 border font-bold">DXTR1000</td><td class="p-1 border">DL00</td><td class="p-1 border">EA</td><td class="p-1 border">140</td><td class="p-1 border">135</td><td class="p-1 border">159</td><td class="p-1 border">156</td><td class="p-1 border">175</td><td class="p-1 border">135</td><td class="p-1 border">123</td><td class="p-1 border">134</td></tr>
+            <tr><td class="p-1 border font-bold">DXTR2000</td><td class="p-1 border">DL00</td><td class="p-1 border">EA</td><td class="p-1 border">105</td><td class="p-1 border">119</td><td class="p-1 border">101</td><td class="p-1 border">117</td><td class="p-1 border">101</td><td class="p-1 border">92</td><td class="p-1 border">101</td><td class="p-1 border">131</td></tr>
+            <tr><td class="p-1 border font-bold">DXTR3000</td><td class="p-1 border">DL00</td><td class="p-1 border">EA</td><td class="p-1 border">119</td><td class="p-1 border">101</td><td class="p-1 border">105</td><td class="p-1 border">131</td><td class="p-1 border">101</td><td class="p-1 border">101</td><td class="p-1 border">117</td><td class="p-1 border">92</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `
+};
+
+// ==================== ALL QUESTIONS FROM PDF (1-300, skipping 39) ====================
+const QUESTIONS = [
+  { id: 1, ch: 1, q: "Hệ thống nào được liệt kê bên dưới chính là Enterprise System?", o: ["Enterprise Resource Planning", "Phần mềm kế toán", "Phần mềm quản lý bán hàng", "E-commerce website"], a: 1 },
+  { id: 2, ch: 1, q: "Mô tả nào là SAI về Enterprise Resource Planning?", o: ["ERP tích hợp quy trình nghiệp vụ theo chức năng và xuyên chức năng (functional and cross-functional business processes)", "ERP hỗ trợ cho các hoạt động nghiệp vụ bên trong của tổ chức", "ERP chỉ phù hợp cho các doanh nghiệp có quy mô nhỏ và vừa", "ERP bao gồm Operations (Production), Human Resources, Finance and Accounting, Sales and Distribution, and Procurement"], a: 3 },
+  { id: 3, ch: 2, q: "Mô tả nào là ĐÚNG về khái niệm của transaction data", o: ["Dữ liệu được phát sinh sau khi người dùng hoàn tất 1 xử lý hay thao tác", "Dữ liệu được phát sinh sau khi người dùng tạo thành công cấu trúc tổ chức", "Dữ liệu được phát sinh sau khi người dùng tạo thành công dữ liệu về material", "Dữ liệu được phát sinh sau khi người dùng tạo thành công dữ liệu về vendor và customer"], a: 1 },
+  { id: 4, ch: 2, q: "Đáp án nào bên dưới là 1 dạng của Transaction data:", o: ["Company code", "Material document", "Customer", "Storage location"], a: 2 },
+  { id: 5, ch: 2, q: "Mô tả nào là ĐÚNG về khái niệm của Master data", o: ["Master data mô tả dữ liệu về cấu trúc phân cấp trong tổ chức", "Master data mô tả dữ liệu hoạch định chiến lược chung của tổ chức", "Master data mô tả đối tượng/thực thể chính có liên kết với tổ chức và xuất hiện tại nhiều bước xử lý/nghiệp vụ", "Master data mô tả dữ liệu phát sinh từ phân hệ bán hàng và mua hàng"], a: 3 },
+  { id: 6, ch: 2, q: "Đáp án nào bên dưới là 1 dạng của Master data:", o: ["Vendor", "Delivery document", "Plant", "Shipping point"], a: 1 },
+  { id: 7, ch: 2, q: "Master data nào là phức tạp nhất trong Enterprise System", o: ["Material master", "Vendor master", "Customer master", "Company code"], a: 1 },
+  { id: 8, ch: 2, q: "Mô tả nào là ĐÚNG về khái niệm của Organizational data", o: ["Organizational data được phát sinh sau mỗi bước nghiệp vụ/xử lý", "Organizational data mô tả dữ liệu về 1 quy trình nghiệp vụ hoàn chỉnh của Enterprise System", "Organizational data được phát sinh sau mỗi nghiệp vụ kế toán", "Organizational data mô tả dữ liệu về cấu trúc của tổ chức"], a: 4 },
+  { id: 9, ch: 2, q: "Đáp án nào bên dưới là 1 dạng của Organizational data:", o: ["Storage location", "Material", "Purchase order", "Requisition"], a: 1 },
+  { id: 10, ch: 2, q: "Master data nào xuất hiện nhiều nhất ở hầu hết quy trình nghiệp vụ trong tổ chức", o: ["Client", "Vendor", "Material", "Customer"], a: 3 },
+  { id: 11, ch: 2, q: "Organizational data nào bên dưới là cấp cao nhất trong ERP", o: ["Client", "Company code", "Plant", "Storage location"], a: 1 },
+  { id: 12, ch: 2, q: "Organizational data nào sau đây đại diện cho thực thể pháp lý, chịu trách nhiệm hạch toán và báo cáo tài chính riêng biệt", o: ["Client", "Company code", "Plant", "Purchasing organization"], a: 2 },
+  { id: 13, ch: 2, q: "Phát biểu nào bên dưới là SAI", o: ["1 Plant chỉ thuộc về 1 Company code duy nhất", "1 Company codes gồm nhiều Plants", "1 Company code gồm nhiều Plants, và 1 Plant gồm nhiều Storage locations", "1 Plant thuộc nhiều Company code khác nhau, nhưng phải chung 1 Client"], a: 4 },
+  { id: 14, ch: 2, q: "Phát biểu nào bên dưới là SAI về Plant", o: ["Plant là Organizational data", "Plant chỉ dành riêng cho phân hệ Mua hàng (Procurement) và Quản lý Kho (Inventory)", "Plant có thể là 1 cơ sở để sản xuất sản phẩm hoặc tư vấn/thực hiện dịch vụ", "Plant có thể là 1 văn phòng"], a: 2 },
+  { id: 15, ch: 2, q: "Phát biểu nào bên dưới là SAI về material type là Raw material", o: ["Raw material được mua từ nhà cung cấp khác", "Có thể bán Raw material cho khách hàng", "Raw material được dùng để sản xuất Semifinished goods và Finished goods", "Tổ chức thuộc lĩnh vực sản xuất sử dụng nhiều Raw material"], a: 2 },
+  { id: 16, ch: 2, q: "Phát biểu nào bên dưới là SAI về material type là Semifinished Goods", o: ["Semifinished Goods được tạo từ Raw material", "Có thể bán Semifinished Goods cho khách hàng", "Semifinished Goods được dùng để sản xuất Finished goods", "Tổ chức thuộc lĩnh vực sản xuất sử dụng nhiều Semifinished Goods"], a: 2 },
+  { id: 17, ch: 2, q: "Phát biểu nào bên dưới là SAI về material type là Finished Goods", o: ["Finished Goods được mua từ nhà cung cấp khác", "Có thể bán Finished Goods cho khách hàng", "Finished Goods được sản xuất từ Semifinished goods và Raw material", "Tổ chức thuộc lĩnh vực sản xuất tạo ra Finished Goods"], a: 1 },
+  { id: 18, ch: 2, q: "Phát biểu nào bên dưới là SAI về material type là Trading Goods", o: ["Trading Goods được mua từ nhà cung cấp khác", "Có thể bán Trading Goods cho khách hàng", "Trading Goods được sản xuất từ Semifinished goods và Raw material", "Tổ chức thuộc lĩnh vực bán lẻ kinh doanh Trading Goods"], a: 3 },
+  { id: 19, ch: 2, q: "Trading Goods khác với Raw material ở những đặc điểm sau:", o: ["Trading Goods được bán trực tiếp cho khách hàng, nhưng Raw material không được bán", "Trading Goods được sản xuất, nhưng Raw material được mua từ nhà cung cấp", "Trading Goods được mua từ nhà cung cấp, nhưng Raw material do doanh nghiệp sản xuất ra", "Doanh nghiệp thuộc lĩnh vực bán lẻ sử dụng Trading Goods và Raw material"], a: 1 },
+  { id: 20, ch: 2, q: "Trading Goods khác với Finished goods ở những đặc điểm sau:", o: ["Trading Goods được bán trực tiếp cho khách hàng, nhưng Finished goods không được bán", "Trading Goods được sản xuất, nhưng Finished goods được mua từ nhà cung cấp", "Trading Goods được mua từ nhà cung cấp, nhưng Finished goods được sản xuất", "Doanh nghiệp thuộc lĩnh vực tư vấn dịch vụ sử dụng Trading Goods và Finished goods"], a: 3 },
+  { id: 21, ch: 2, q: "Semifinished Goods giống với Finished Goods ở đặc điểm sau:", o: ["Semifinished Goods và Finished goods đều được bán trực tiếp cho khách hàng", "Semifinished Goods và Finished goods đều được mua từ nhà cung cấp", "Semifinished Goods và Finished goods đều được sản xuất từ Raw material", "Doanh nghiệp thuộc lĩnh vực bán lẻ sử dụng Semifinished Goods và Finished goods"], a: 3 },
+  { id: 22, ch: 2, q: "Finished Goods giống với Trading Goods ở đặc điểm sau:", o: ["Trading Goods và Finished goods đều được bán trực tiếp cho khách hàng", "Trading Goods và Finished goods đều được mua từ nhà cung cấp", "Trading Goods và Finished goods đều được sản xuất từ Raw material", "Doanh nghiệp thuộc lĩnh vực bán lẻ sử dụng Trading Goods và Finished goods"], a: 1 },
+  { id: 23, ch: 2, q: "Chứng từ ghi nhận transaction data được gọi là", o: ["Transaction document", "Transaction receipt", "Transaction order", "Transaction issues"], a: 1 },
+  { id: 24, ch: 2, q: "Khái niệm nào bên dưới là Đúng về Reporting", o: ["Phương thức mà người dùng xem và phân tích dữ liệu dự báo trong tương lai (Predictive data)", "Phương thức mà người dùng cấu hình organizational data", "Phương thức mà người dùng tạo master data", "Phương thức mà người dùng xem và phân tích dữ liệu quá khứ và dữ liệu giao dịch hiện tại (historical and transaction data)"], a: 4 },
+  { id: 25, ch: 1, q: "Hệ thống nào bên dưới kết nối ERP với khách hàng, hỗ trợ quản lý marketing, bán hàng và dịch vụ chăm sóc khách hàng:", o: ["Customer Relationship Management", "Supply Chain Management", "Supplier Relationship Management", "Product Lifecycle Management"], a: 1 },
+  { id: 26, ch: 1, q: "Hệ thống nào bên dưới có chức năng quản lý quy trình hỏi giá (quotation) và xử lý hợp đồng (contract) với nhà cung cấp", o: ["Customer Relationship Management", "Supply Chain Management", "Supplier Relationship Management", "Product Lifecycle Management"], a: 3 },
+  { id: 27, ch: 1, q: "Hệ thống nào bên dưới hỗ trợ hoạch định các yêu cầu sản xuất và tối ưu hóa hoạt động vận chuyển material và dịch vụ hậu cần (logistic)", o: ["Customer Relationship Management", "Supply Chain Management", "Supplier Relationship Management", "Product Lifecycle Management"], a: 2 },
+  { id: 28, ch: 1, q: "Hệ thống nào bên dưới quản trị hoạt động nghiên cứu, thiết kế và quản lý sản phẩm", o: ["Customer Relationship Management", "Supply Chain Management", "Supplier Relationship Management", "Product Lifecycle Management"], a: 4 },
+  { id: 29, ch: 2, q: "Các giá trị US00, MI00 và FG00 chính là organizational data nào?", v: "stockOverview", o: ["Client, Company code và Plant", "Company code, Plant và Division", "Company code, Plant và Storage location", "Company code, Plant và Shipping point"], a: 3 },
+  { id: 30, ch: 2, q: "Với cấu hình material như 2 hình trên, thì sales order có thể tạo dành cho sales area nào?", v: "createTradingGoods", o: ["UE00, WH và MI00", "UE00, WH và UTIL", "UE00, WH và TG00", "UE00, WH và AS"], a: 4 },
+  { id: 31, ch: 1, q: "Thuật ngữ nào đề cập đến các quy trình kinh doanh không được thực hiện bởi một nhóm hay một chức năng?", o: ["Silo Effect", "Cross-Functional", "Functional Structure", "Enterprise Systems"], a: 2 },
+  { id: 32, ch: 1, q: "Thuật ngữ nào đề cập đến một hệ thống trong đó nhân viên tác nghiệp chỉ tập trung hoàn tất phần việc của mình, mà không quan tâm đến bối cảnh chung của toàn bộ qui trình nghiệp vụ?", o: ["ERP Effect", "Cross-Functional", "Functional Structure", "Silo Effect"], a: 4 },
+  { id: 33, ch: 1, q: "Hệ thống nào hỗ trợ quy trình kinh doanh từ khi bắt đầu cho đến khi kết thúc", o: ["Management System", "Accounting System", "Enterprise System", "Document System"], a: 3 },
+  { id: 34, ch: 1, q: "Mô tả nào sau đây là đúng nhất khi nói về lợi ích mang lại nếu qui trình nghiệp vụ được quản lý bởi hệ thống ERP?", o: ["Qui trình nghiệp vụ có thể được kiểm soát dễ dàng, từ đó có thể cải thiện qui trình để tăng hiệu quả quản lý.", "Qui trình nghiệp vụ đòi hỏi ít nhân sự tham gia hơn.", "Qui trình nghiệp vụ có thể được thực hiện với tốc độ nhanh hơn.", "Qui trình nghiệp vụ được thực hiện hiệu quả hơn."], a: 4 },
+  { id: 35, ch: 1, q: "Thuật ngữ nào sau đây liên quan đến việc mua nguyên vật liệu được sử dụng bởi tổ chức, ví dụ như nguyên vật liệu cần thiết để tạo ra sản phẩm", o: ["Visual Material Planning", "Procurement Process", "Production Process", "Fulfillment Process"], a: 2 },
+  { id: 36, ch: 1, q: "Quy trình nào liên quan đến việc tạo ra sản phẩm", o: ["Material Planning", "Procurement Process", "Production Process", "Lifecycle Data Management"], a: 3 },
+  { id: 37, ch: 1, q: "Câu nói sau đây mô tả quy trình nghiệp vụ nào: “...Sử dụng dữ liệu lịch sử và dự báo bán hàng để lên kế hoạch mua sắm nguyên vật liệu và sản xuất sản phẩm”?", o: ["Material Planning", "Procurement Process", "Production Process", "Fulfillment Process"], a: 1 },
+  { id: 38, ch: 1, q: "Câu nói sau đây mô tả quy trình nghiệp vụ nào: “ hỗ trợ việc thiết kế và phát triển sản phẩm từ giai đoạn ý tưởng sản phẩm ban đầu cho đến khi sản phẩm được ngừng sản xuất”", o: ["Material Planning", "Procurement Process", "Production Process", "Lifecycle Data Management"], a: 4 },
+  // Câu 39 bị khuyết trong file PDF gốc
+  { id: 40, ch: 1, q: "Biểu đồ sau đây thể hiện qui trình", v: "flowFulfillment", o: ["Bán hàng (fulfillment/sales process)", "Mua hàng (procurement/buying process)", "Nhập kho (inventory process)", "Sản xuất (production process)"], a: 1 },
+  { id: 41, ch: 1, q: "Biểu đồ sau đây thể hiện qui trình", v: "flowProcurement", o: ["Bán hàng (fulfillment/sales process)", "Mua hàng (procurement/buying process)", "Nhập kho (inventory process)", "Sản xuất (production process)"], a: 2 },
+  { id: 42, ch: 1, q: "Biểu đồ sau đây thể hiện qui trình", v: "flowProduction", o: ["Bán hàng (fulfillment/sales process)", "Mua hàng (procurement/buying process)", "Nhập kho (inventory process)", "Sản xuất (production process)"], a: 4 },
+  { id: 43, ch: 1, q: "Biểu đồ sau đây thể hiện qui trình", v: "flowAsset", o: ["Bán hàng (fulfillment/sales process)", "Mua hàng (procurement/buying process)", "Quản lý tài sản (Asset management process)", "Sản xuất (production process)"], a: 3 },
+  { id: 44, ch: 1, q: "Câu nói sau đây mô tả về quy trình nghiệp vụ nào? “... liên quan đến việc lưu trữ và vận chuyển nguyên vật liệu”", o: ["Business Planning", "Project Management", "Material Planning", "Inventory and warehouse management (IWM)"], a: 4 },
+  { id: 45, ch: 1, q: "Bước cuối cùng của quy trình mua hàng?", o: ["Invoice", "Purchase Requisition", "Payment", "Purchase Order"], a: 3 },
+  { id: 46, ch: 1, q: "Bước đầu tiên của quy trình sản xuất", o: ["Authorize Production", "Request Production", "Create Product", "Receive Finished Goods"], a: 2 },
+  { id: 47, ch: 1, q: "…… cung cấp công cụ để quản lý, lưu trữ tài liệu một cách an toàn và theo dõi các phiên bản của các tài liệu này?", o: ["Document Management", "Enterprise Management", "Project Management", "Material Planning"], a: 1 },
+  { id: 48, ch: 1, q: "GBI Global bán hàng đến tay khách hàng bằng cách nào?", o: ["Trực tiếp tới khách hàng", "Thông qua một mạng lưới các đại lý chuyên dụng", "Thông qua Internet", "Tất cả những điều trên"], a: 4 },
+  { id: 49, ch: 3, q: "Thông tin về lịch giao hàng của một sales order nằm trong", o: ["Line Items", "Schedule Lines", "Item Conditions", "Outbound delivery document"], a: 2 },
+  { id: 50, ch: 1, q: "Loại hình doanh nghiệp nào sau đây thể hiện đúng nhất về công ty Vinamilk", o: ["Doanh nghiệp sản xuất", "Doanh nghiệp thương mại", "Doanh nghiệp dịch vụ", "Doanh nghiệp xuất nhập khẩu"], a: 1 },
+  { id: 51, ch: 1, q: "Ở thời điểm hiện tại, công ty Thế Giới Di Động có quy mô doanh nghiệp thuộc loại hình", o: ["Nhỏ", "Vừa", "Lớn", "Nhỏ và vừa"], a: 3 },
+  { id: 52, ch: 1, q: "Công ty ABC có 100 nhân viên, kinh doanh trong lĩnh vực du lịch có doanh thu hàng năm khoảng 10 tỷ đồng. Theo bạn, công ty này có quy mô thuộc loại hình:", o: ["Nhỏ & Vừa", "Siêu nhỏ", "Lớn", "Còn tùy thuộc vào lợi nhuận hàng năm"], a: 1 },
+  { id: 53, ch: 1, q: "Hoạt động nghiệp vụ (Business Process) nào mà mọi loại hình doanh nghiệp đều có", o: ["Hoạt động hỗ trợ khách hàng (customer services)", "Hoạt động bán hàng (Sales/Fulfillment)", "Hoạt động tài chính/kế toán (Financing/Accounting)", "Hoạt động sản xuất (Production)"], a: 3 },
+  { id: 54, ch: 1, q: "Câu nói “Đến năm 2020, Công ty ABC sẽ có thương hiệu trị giá triệu đô với hệ thống chi nhánh vượt ra ngoài lãnh thổ Việt Nam” thể hiện:", o: ["Mục tiêu của doanh nghiệp", "Sứ mệnh của doanh nghiệp", "Tầm nhìn của doanh nghiệp", "Tất cả các câu trên đều đúng"], a: 3 },
+  { id: 55, ch: 1, q: "Câu nói “Công ty ABC sẽ đạt được lợi nhuận ít nhất 200000 USD trong năm 2017” thể hiện:", o: ["Mục tiêu của doanh nghiệp", "Sứ mệnh của doanh nghiệp", "Tầm nhìn của doanh nghiệp", "Tất cả các câu trên đều đúng"], a: 1 },
+  { id: 56, ch: 1, q: "Câu nói “Vinamilk cam kết mang đến cho cộng đồng nguồn dinh dưỡng và chất lượng cao cấp hàng đầu bằng chính sự trân trọng, tình yêu và trách nhiệm cao của mình với cuộc sống con người và xã hội” thể hiện", o: ["Mục tiêu của doanh nghiệp", "Sứ mệnh của doanh nghiệp", "Tầm nhìn của doanh nghiệp", "Tất cả các câu trên đều đúng"], a: 2 },
+  { id: 57, ch: 2, q: "Sơ đồ qui trình nghiệp vụ sau đây là qui trình", v: "flowProcurement2", o: ["Bán hàng (fulfillment/sales process)", "Mua hàng (procurement/buying process)", "Nhập kho (inventory process)", "Sản xuất (production process)"], a: 2 },
+  { id: 58, ch: 2, q: "Sơ đồ qui trình nghiệp vụ sau đây là qui trình", v: "flowFulfillment2", o: ["Bán hàng (fulfillment/sales process)", "Mua hàng (procurement/buying process)", "Nhập kho (inventory process)", "Sản xuất (production process)"], a: 1 },
+  { id: 59, ch: 2, q: "Cấu trúc tổ chức doanh nghiệp theo hướng phân chia thành các phòng ban/bộ phận như: mua hàng (purchasing department), bán hàng (sales department), quản lý kho (warehouse/inventory management department), tiếp thị (marketing department), công nghệ thông tin (IT department), quản lý nhân sự (human resource department), nghiên cứu & phát triển (Research & Development department), ... là mô hình tổ chức phổ biến nhất trong các doanh nghiệp. Mô hình này được gọi là:", o: ["Hướng xuyên chức năng (cross functional structure)", "Hướng chức năng (Functional structure)", "Lựa chọn 3", "Lựa chọn 4"], a: 2 },
+  { id: 60, ch: 2, q: "Các bước (task) của qui trình bán hàng trong SAP được thực hiện bởi nhân viên từ các phòng ban", o: ["Sales & Distribution (SD)", "Financial Accounting (FI)", "Materials Management (MM)", "Tất cả các phòng ban SD, FI và MM"], a: 4 },
+  { id: 61, ch: 2, q: "Vấn đề “Silo effect” trong mô hình cấu trúc tổ chức hướng chức năng (functional organizational structure) xảy ra do", o: ["Nhân viên giữa các phòng ban khác nhau phối hợp công việc với nhau chưa đúng.", "Nhân viên tác nghiệp chỉ tập trung hoàn tất phần việc của mình, mà không quan tâm đến bối cảnh chung của toàn bộ qui trình nghiệp vụ.", "Qui trình nghiệp vụ đòi hỏi quá nhiều nhân viên tham gia, gây lãng phí nhân lực và làm tăng chi phí quản lý doanh nghiệp.", "Tất cả các câu trên đều đúng."], a: 2 },
+  { id: 62, ch: 2, q: "Các mô tả sau đây nói về các nguồn lực doanh nghiệp:", o: ["Vốn chủ sở hữu (Equity)", "Nhân sự, các qui trình nghiệp vụ", "Cơ sở hạ tầng, Cơ sở vật chất (trang thiết bị, phần cứng, phần mềm, hạ tầng viễn thông, ...)", "Tất cả các câu đều đúng"], a: 4 },
+  { id: 63, ch: 2, q: "Thông tin về các mặt hàng được bán của một sales order nằm trong", o: ["Line Items", "Schedule Lines", "Item Conditions", "Outbound delivery document"], a: 1 },
+  { id: 64, ch: 2, q: "Câu nói sau đây mô tả về loại qui trình nghiệp vụ nào? \"... refers to all of the activities involved in buying or acquiring the materials used by the organization, such as raw materials needed to make products.\"", o: ["Procurement process", "Fulfillment process", "Production process", "Material planning process"], a: 1 },
+  { id: 65, ch: 2, q: "Câu nói sau đây mô tả về loại qui trình nghiệp vụ nào? \"...involves the actual creation of the products within the organization.\"", o: ["Procurement process", "Fulfillment process", "Production process", "Material planning process"], a: 3 },
+  { id: 66, ch: 2, q: "Câu nói sau đây mô tả về loại qui trình nghiệp vụ nào? \"...consists of all the steps involved in selling and delivering the products to the organization's customers.\"", o: ["Procurement process", "Fulfillment process", "Production process", "Material planning process"], a: 2 },
+  { id: 67, ch: 2, q: "Câu nói sau đây mô tả về loại qui trình nghiệp vụ nào? \"... uses historical data and sales forecasts to plan which materials will be procured and produced and in what quantities.\"", o: ["Procurement process", "Fulfillment process", "Production process", "Material planning process"], a: 4 },
+  { id: 68, ch: 2, q: "Câu nói sau đây mô tả về loại qui trình nghiệp vụ nào? \"... supports the design and development of products from the initial product idea stage through the discontinuation of the product.\"", o: ["Lifecycle data management process", "Asset management process", "Inventory and warehouse management (IWM) process", "Material planning process"], a: 1 },
+  { id: 69, ch: 2, q: "Câu nói sau đây mô tả về loại qui trình nghiệp vụ nào? \"... is used to store and track the materials.\"", o: ["Lifecycle data management process", "Asset management process", "Inventory and warehouse management (IWM) process", "Material planning process"], a: 3 },
+  { id: 70, ch: 2, q: "Câu nói sau đây mô tả về loại qui trình nghiệp vụ nào? \"... track the financial impacts of process steps with the goal of meeting legal reporting requirements.\"", o: ["Lifecycle data management process", "Financial accounting (FI) process", "Inventory and warehouse management (IWM) process", "Controlling (Management) accounting (CO) process"], a: 2 },
+  { id: 71, ch: 2, q: "Câu nói sau đây mô tả về loại qui trình nghiệp vụ nào? \"... focus on internal reporting to manage costs and revenues.\"", o: ["Lifecycle data management process", "Financial accounting (FI) process", "Inventory and warehouse management (IWM) process", "Controlling (Management) accounting (CO) process"], a: 4 },
+  { id: 72, ch: 2, q: "Câu nói sau đây mô tả về loại qui trình nghiệp vụ nào? \"... consists of numerous processes related to all aspects of managing people in an organization. The processes are recruitment, hiring, training, compensation and benefits management, payroll administration...\"", o: ["Lifecycle data management process", "Financial accounting (FI) process", "Inventory and warehouse management (IWM) process", "Human capital management (HCM) process"], a: 4 },
+  { id: 73, ch: 2, q: "Công ty GBI (Global Bike Incorporated) có các công ty con đặt tại", o: ["Mỹ và Đức", "Đức và Pháp", "Pháp và Mỹ", "Mỹ và Nga"], a: 1 },
+  { id: 74, ch: 2, q: "Khách hàng A có mã (customer number) là 25100, được tạo ra trong hệ thống ERP bởi nhân viên gbi-001. Dữ liệu về khách hàng này được gọi là", o: ["Organization data", "Master data", "Transaction data", "Tất cả các câu trên đều đúng"], a: 2 },
+  { id: 75, ch: 2, q: "Bộ phận bán hàng (sales organization) có mã là UE00 được giao phụ trách việc bán hàng tại khu vực bán hàng (sales area) X, phụ trách bán phân khúc sản phẩm (Division channel) Y có kênh phân phối (Division channel) Z. Dữ liệu về bộ phận bán hàng UE00, cũng như X, Y, Z được gọi là", o: ["Organization data", "Master data", "Transaction data", "Tất cả các câu trên đều đúng"], a: 1 },
+  { id: 76, ch: 2, q: "Qui trình bán hàng order-to-cash tạo ra các dữ liệu về: báo giá (quotation), hóa đơn gửi cho khách hàng (invoice), biên nhận thanh toán (confirmation of payment), ..., các dữ liệu này được gọi là", o: ["Organization data", "Master data", "Transaction data", "Tất cả các câu trên đều đúng"], a: 3 },
+  { id: 77, ch: 2, q: "Để sản xuất ra sản phẩm sữa hộp X, công ty Vinamilk cần nhập nguyên vật liệu là sữa bột Y từ nhà cung cấp Z. Vật tư Y trong SAP ERP được gọi là", o: ["Raw material", "Semi-finished goods", "Finished goods", "Trading goods"], a: 1 },
+  { id: 78, ch: 2, q: "Để sản xuất ra sản phẩm sữa hộp X, công ty Vinamilk cần vỏ hộp (bao bì) Y có in sẵn các nhãn hiệu. Y được một bộ phận khác của Vinamilk phụ trách sản xuất. Vật tư Y trong SAP ERP được gọi là", o: ["Raw material", "Semi-finished goods", "Finished goods", "Trading goods"], a: 2 },
+  { id: 79, ch: 2, q: "Vinamilk có chương trình khuyến mãi, theo đó khách hàng mua 1 thùng sữa được tặng 1 áo thun Y. Y được Vinamilk mua về từ một nhà cung cấp chuyên cung cấp mặt hàng áo thun. Vật tư Y trong SAP ERP được gọi là", o: ["Raw material", "Semi-finished goods", "Finished goods", "Trading goods"], a: 4 },
+  { id: 80, ch: 2, q: "Vinamilk có dây chuyền sản xuất sữa hộp X loại 220 ml, với công suất 10000 hộp/ngày. Kết thúc quý 1 năm 2017, Vinamilk còn tồn kho 100000 thùng sữa X. Vật tư X trong SAP ERP được gọi là", o: ["Raw material", "Semi-finished goods", "Finished goods", "Trading goods"], a: 3 },
+  { id: 81, ch: 2, q: "Qui trình bán hàng trong SAP ERP còn được gọi là", o: ["Order-to-cash process", "Procure-to-pay process", "Make-to-stock process", "Make-to-order process"], a: 1 },
+  { id: 82, ch: 2, q: "Qui trình bán hàng order-to-cash trong SAP ERP có sự tham gia tích hợp giữa các bộ phận chức năng (functional department)", o: ["Sales & Distribution (SD), Financial Accounting (FI)", "Sales & Distribution (SD), Human Capital Management (HCM), Project Management (PM)", "Sales & Distribution (SD), Material Management (MM), Financial Accounting (FI)", "Sales & Distribution (SD), Human Capital Management (HCM)"], a: 3 },
+  { id: 83, ch: 2, q: "Để qui trình order-to-cash bắt đầu (cụ thể là bước 6 - tạo Sales Order), doanh nghiệp bán hàng GBI có thể đã nhận được document nào ngay trước đó từ khách hàng? (chọn câu trả lời đúng nhất)", o: ["Quotation", "Customer Inquiry", "Purchase order", "Sales document"], a: 3 },
+  { id: 84, ch: 3, q: "Trong các qui trình nghiệp vụ, tài liệu được gọi là internal document nếu chỉ dùng để kiểm soát (và lưu hành) nội bộ, được gọi là external document nếu sẽ được gửi đi cho khách hàng hoặc nhận từ khách hàng. Tài liệu nào sau đây là internal?", o: ["Customer inquiry", "Quotation", "Sales order", "Invoice"], a: 3 },
+  { id: 85, ch: 3, q: "Trong các qui trình nghiệp vụ, tài liệu được gọi là internal document nếu chỉ dùng để kiểm soát (và lưu hành) nội bộ, được gọi là external document nếu sẽ được gửi đi cho khách hàng hoặc nhận từ khách hàng. Tài liệu nào sau đây là internal?", o: ["Confirmation of Payment", "Quotation", "Packing list", "Goods issue"], a: 4 },
+  { id: 86, ch: 3, q: "Nhóm tài liệu nào sau đây là các transaction data tạo ra từ qui trình bán hàng order-to-cash?", o: ["Customer inquiry, Quotation, Sales order, Outbound delivery document, Packing list, Goods issue, Invoice, Confirmation of Payment.", "Purchase requisition, Request for quotation, Quotation, Purchase order, Goods receipt, Packing list, Invoice, Confirmation of payment.", "Purchase requisition, planned order, production order, goods receipt, goods issue.", "Không có nhóm nào đúng."], a: 1 },
+  { id: 87, ch: 4, q: "Nhóm tài liệu nào sau đây là các transaction data tạo ra từ qui trình mua hàng procure-to-pay?", o: ["Customer inquiry, Quotation, Sales order, Outbound delivery document, Packing list, Goods issue, Invoice, Confirmation of Payment.", "Purchase requisition, Request for quotation, Quotation, Purchase order, Goods receipt, Packing list, Invoice, Confirmation of payment.", "Purchase requisition, planned order, production order, goods receipt, goods issue.", "Không có nhóm nào đúng."], a: 2 },
+  { id: 88, ch: 4, q: "Trong qui trình mua hàng procure-to-pay, khi GBI nhận được invoice từ nhà cung cấp, trước khi thực hiện thanh toán kế toán của GBI cần phải kiểm tra sự khớp nhau của các tài liệu: (gọi là qui trình kiểm tra 3 bước)", o: ["Quotation, Inquiry, Invoice", "Sales order, Outbound delivery document, Invoice, Confirmation of payment", "Invoice, Goods receipt, confirmation of payment", "Invoice, Goods receipt, Purchase order"], a: 4 },
+  { id: 89, ch: 3, q: "Thông tin thể hiện về lịch giao hàng trong sales order (hay standard order) được gọi là", o: ["Schedule lines", "Conditions", "Item conditions", "Document flow"], a: 1 },
+  { id: 90, ch: 3, q: "Thông tin thể hiện về cách thức định giá (pricing) cho các mặt hàng được bán trong sales order (hay standard order) được gọi là", o: ["Schedule lines", "Conditions", "Item conditions", "Document flow"], a: 3 },
+  { id: 91, ch: 3, q: "Thông tin giúp kiểm soát toàn bộ qui trình bán hàng được thể hiện ở", o: ["Schedule lines", "Conditions", "Item conditions", "Document flow"], a: 4 },
+  { id: 92, ch: 3, q: "Trong qui trình bán hàng, sau khi quá trình post hàng diễn ra thành công (post goods issue), outbound delivery document sẽ được chuyển qua", o: ["Open items list", "Billing due list", "List of invoices", "List of payments"], a: 2 },
+  { id: 93, ch: 3, q: "Quan sát một Purchase order (PO) như trong hình sau. Các thông tin về Delivery Date, Shipped VIA, F.O.B. Point được gọi là:", v: "purchaseOrder", o: ["Terms of Delivery", "Terms of Payment", "Terms of Shipping", "Terms of Billing"], a: 1 },
+  { id: 94, ch: 3, q: "Quan sát một Purchase order (PO) như trong hình sau. PO này là của bên mua gửi cho bên bán, trong đó bên mua là", v: "purchaseOrder", o: ["Công ty GBI", "Khách hàng của GBI", "Nhà cung cấp (vendor) của GBI", "Đối tác của GBI"], a: 1 },
+  { id: 95, ch: 3, q: "Quan sát một Purchase order (PO) như trong hình sau. Trước khi gửi PO này, giữa bên mua và bên bán đã thống nhất với nhau về", v: "purchaseOrder", o: ["Pricing conditions của các line items và các conditions khác", "Terms of Delivery", "Terms of Payment", "Tất cả các câu đều đúng"], a: 4 },
+  { id: 96, ch: 3, q: "Quan sát một Purchase order (PO) như trong hình sau. Theo payment terms giữa bên mua và bên bán, bên mua phải thanh toán", v: "purchaseOrder", o: ["Toàn bộ tổng giá trị hoá đơn sau khi nhận hàng 30 ngày", "Toàn bộ tổng giá trị hoá đơn là $8,750", "Toàn bộ tổng giá trị hoá đơn trong vòng 30 ngày", "Toàn bộ tổng giá trị hoá đơn là $8,750 kèm thuế VAT 10%"], a: 1 },
+  { id: 97, ch: 3, q: "Quan sát một Purchase order (PO) như trong hình sau. Nếu trong quá trình vận chuyển hàng từ bên bán đến bên mua có sự cố xảy ra thì", v: "purchaseOrder", o: ["Bên mua chịu hoàn toàn phí tổn phát sinh vì trách nhiệm pháp lý của các mặt hàng đã thuộc về bên mua", "Bên mua vẫn phải thanh toán đầy đủ hoá đơn cho bên bán", "Bên bán chịu hoàn toàn phí tổn phát sinh vì trách nhiệm pháp lý của các mặt hàng chưa thuộc về bên mua", "Xử lý tuỳ theo hợp đồng mua bán giữa bên mua và bên bán"], a: 1 },
+  { id: 98, ch: 5, q: "XXX là loại kế toán phục vụ cho nhà quản trị trong việc kiểm soát hoạt động bên trong doanh nghiệp và đưa ra các quyết định kinh doanh. XXX là", o: ["Financial accounting (FI)", "Management accounting", "Controlling (CO)", "Câu b và c đúng"], a: 3 },
+  { id: 99, ch: 5, q: "Loại kế toán nào sau đây liên quan trực tiếp đến customer", o: ["General ledger accounting", "Accounts receivable accounting", "Accounts payable accounting", "Asset accounting"], a: 2 },
+  { id: 100, ch: 5, q: "Các tài khoản (account) A, B, C khi thay đổi thì giá trị thay đổi sẽ được cộng dồn vào tài khoản D. Tài khoản D được liệt kê trong sổ cái (general ledger), còn các tài khoản A, B, C thì không. Tài khoản A được gọi là", o: ["Ledger account", "Sub-ledger account", "Financial account", "Accounts receivable"], a: 2 },
+  { id: 101, ch: 5, q: "Các tài khoản (account) A, B, C khi thay đổi thì giá trị thay đổi sẽ được cộng dồn vào tài khoản D. Tài khoản D được liệt kê trong sổ cái (general ledger), còn các tài khoản A, B, C thì không. Tài khoản D được gọi là", o: ["Ledger account", "Sub-ledger account", "Financial account", "Accounts receivable"], a: 1 },
+  { id: 102, ch: 5, q: "Danh mục tất cả các tài khoản được liệt kê trong sổ cái (general ledger accounts) được gọi là", o: ["Chart of accounts (COA)", "Reconcilliation accounts", "Balance sheet accounts", "General ledger accounts"], a: 1 },
+  { id: 103, ch: 5, q: "Phương trình nào sau đây thể hiện sự cân bằng (balance) của các Balance sheet accounts trong FI?", o: ["Equities = Liabilities + Assets", "Assets = Liabilities", "Assets = Liabilities + Equities", "Liabilities = Equities + Assets"], a: 3 },
+  { id: 104, ch: 3, q: "Qui trình order-to-cash có thể bắt đầu với bước", o: ["Nhập customer inquiry vào hệ thống", "Tạo quotation", "Tạo Sales Order", "Tất cả các câu đều đúng"], a: 3 },
+  { id: 105, ch: 3, q: "Thông tin về giá bán và các chính sách giảm giá, chiết khấu, thuế, phí, của các mặt hàng của một sales order nằm trong", o: ["Line Items", "Schedule Lines", "Item Conditions", "Outbound delivery document"], a: 3 },
+  { id: 106, ch: 3, q: "Document nào sau đây được tạo ra để đáp ứng các Schedule Line của một Sales order?", o: ["Outbound delivery document", "Goods Issue", "Transfer order", "Packing List"], a: 1 },
+  { id: 107, ch: 3, q: "Khi tạo Outbound delivery document, ta phải nhập dữ liệu đầu vào là", o: ["Sales order", "Required delivery date của sales order", "Selection date ứng với ngày trong các schedule line của sales order", "Valid from & Valid to date"], a: 3 },
+  { id: 108, ch: 3, q: "Thao tác pick và post các mặt hàng nằm trong document", o: ["Sales document", "Outbound delivery document", "Packing list", "Goods Issue"], a: 2 },
+  { id: 109, ch: 3, q: "Để thực hiện thao tác pick hàng, chúng ta cần nhập các thông tin nào sau đây trước", o: ["Số lượng mặt hàng sẽ được giao", "Plant", "Storage location", "Tất cả các câu đều đúng"], a: 3 },
+  { id: 110, ch: 3, q: "Khi thực hiện xong thao tác tạo Outboud delivery và pick thành công, stock status của các mặt hàng có liên quan sẽ chuyển từ stock status type là Sales order sang", o: ["Unrestricted use", "Schedule for delivery", "Quality inspect", "Sales order"], a: 2 },
+  { id: 111, ch: 3, q: "Sau khi post hàng thành công, document nào sau đây sẽ được tạo ra", o: ["Outbound delivery document", "Packing list", "Goods Issue", "Invoice"], a: 3 },
+  { id: 112, ch: 3, q: "Sau khi post hàng thành công, outbound delivery document sẽ được đưa vào", o: ["List of completed outbound", "Billing due list", "Open (not cleared) items", "Invoice list"], a: 1 },
+  { id: 113, ch: 3, q: "Để trình bày danh sách các Billing due list, chúng ta cần phải nhập thông tin nào sau đây trước", o: ["Outbound delivery document number", "Vendor number", "Customer number", "Invoice number"], a: 3 },
+  { id: 114, ch: 3, q: "Khi một invoice chưa được thanh toán, invoice này được gọi là", o: ["Cleared item", "Open item", "Billing", "Tất cả các câu đều đúng"], a: 2 },
+  { id: 115, ch: 3, q: "Thông tin nào sau đây là quan trọng trong một sales order", o: ["Line items & Terms of payment", "Terms of delivery & Schedule lines", "Terms of pricing conditions", "Tất cả các câu đều đúng"], a: 4 },
+  { id: 116, ch: 3, q: "Stock status type nào sau đây thể hiện số lượng tồn kho và có thể được sử dụng để bán của một mặt hàng?", o: ["Unrestricted use", "Schedule for delivery", "Quality inspect", "Sales order"], a: 1 },
+  { id: 117, ch: 5, q: "Nhóm document nào sau đây sẽ tác động đến FI sau khi được tạo ra", o: ["Inquiry, Quotation, Sales order", "Goods Issue, Outbound delivery document, Invoice", "Goods issue, Invoice, Customer payment", "Invoice, Purchase order, customer payment"], a: 3 },
+  { id: 118, ch: 5, q: "Để kiểm tra lỗi của một qui trình bán hàng, ta phải kiểm tra bắt đầu từ", o: ["Sales order", "Document flow", "Outbound delivery document", "Customer Inquiry"], a: 2 },
+  { id: 119, ch: 5, q: "Thuật ngữ nào đại diện cho khoản tiền mà công ty thu được bằng cách bán sản phẩm và dịch vụ của mình?", o: ["Liabilities", "Assets", "Expenses", "Revenue"], a: 4 },
+  { id: 120, ch: 5, q: "Nhóm tài khoản nào không được thể hiện trong bảng cân đối kế toán?", o: ["Revenue", "Assets", "Liabilities", "Equity"], a: 1 },
+  { id: 121, ch: 5, q: "Trong SAP ERP, các phát biểu nào sau đây không đúng?", o: ["Bút toán thực hiện trả tiền thuê tài sản cho đối tác được thực hiện thủ công trên phân hệ kế toán tài chính FI", "Bút toán giảm tồn kho, tăng chi phí giá vốn hàng bán trong quá trình bán hàng phải được kế toán thực hiện thủ công trên phân hệ kế toán tài chính FI", "Bút toán tăng doanh thu, tăng phải thu người mua được hệ thống thực hiện tự động trong quy trình bán hàng", "Bút toán trả tiền cho nhà cung cấp được thực hiện thủ công trên phân hệ kế toán FI"], a: 2 },
+  { id: 122, ch: 5, q: "Trong quy trình bán hàng, khi Goods issue document được tạo ra sẽ làm cho các tài khoản sau đây thay đổi", o: ["Tài khoản kho tăng, Tài khoản công nợ khách hàng tăng", "Tài khoản kho tăng, Tài khoản giá vốn hàng bán tăng", "Tài khoản kho giảm, Tài khoản giá vốn hàng bán tăng", "Tài khoản kho giảm, Tài khoản công nợ khách hàng giảm"], a: 3 },
+  { id: 123, ch: 5, q: "Phát biểu nào sau đây không đúng?", o: ["Kế toán phải thu phải liên quan đến khách hàng", "Chi phí (Expenses) là những gì công ty nợ những người khác, bao gồm tiền nợ các nhà cung cấp và khoản vay từ các tổ chức tài chính", "Kế toán phải trả không liên quan đến quá trình bán hàng", "Trong kế toán phải thu, khi thực hiện thanh toán, tài khoản ngân hàng được ghi nợ và ghi có tài khoản khách hàng tương ứng"], a: 2 },
+  { id: 124, ch: 5, q: "Trong quy trình bán hàng, khi invoice được tạo ra sẽ làm cho các tài khoản sau đây thay đổi", o: ["Tài khoản doanh thu tăng, Tài khoản công nợ khách hàng tăng", "Tài khoản doanh thu tăng, Tài khoản giá vốn hàng bán tăng", "Tài khoản doanh thu giảm, Tài khoản giá vốn hàng bán giảm", "Tài khoản doanh thu giảm, Tài khoản công nợ khách hàng giảm"], a: 1 },
+  { id: 125, ch: 6, q: "Qui trình sản xuất ở doanh nghiệp chuyên sản xuất nước ngọt như PepsiCo thuộc loại", o: ["repetitive manufacturing", "discrete manufacturing", "process manufacturing", "Không có câu nào đúng"], a: 3 },
+  { id: 126, ch: 6, q: "Qui trình sản xuất được kích hoạt khi trữ lượng tồn kho của mặt hàng giảm thấp hơn mức tiêu chuẩn. Đây là chiến lược sản xuất theo kiểu", o: ["Make-to-order production", "Make-to-stock production", "Make-to-CIR production", "Make-to-PIR production"], a: 2 },
+  { id: 127, ch: 6, q: "Loại data nào sau đây không phải là Master Data của qui trình sản xuất", o: ["BOM (Bill Of Materials)", "Work center", "Material", "Production order"], a: 4 },
+  { id: 128, ch: 6, q: "Trong qui trình sản xuất nào dưới đây thì BOM (Bill of Materials) còn được gọi là formula hay recipe?", o: ["repetitive manufacturing", "discrete manufacturing", "process manufacturing", "Không có câu nào đúng"], a: 3 },
+  { id: 129, ch: 6, q: "BOM (Bill of Materials) của một material được định nghĩa ở mức organisation structure nào sau đây? (nghĩa là cùng một material nhưng ở khác mức thì có các BOM khác nhau)", o: ["Company level", "Plant level", "Warehouse level", "Storage Location level"], a: 2 },
+  { id: 130, ch: 6, q: "Loại mục (item category) nào sau đây không thể có trong BOM (Bill of Materials)?", o: ["Stock item", "Non-stock item", "Text item", "Không có câu nào đúng"], a: 4 },
+  { id: 131, ch: 6, q: "Trong qui trình sản xuất discrete production, nơi mà một thao tác cụ thể góp phần sản xuất nên thành phẩm được diễn ra, đồng thời chi phí cho thao tác này được ghi nhận, được gọi là", o: ["Work center", "Route", "Cost center", "Shop floor control"], a: 1 },
+  { id: 132, ch: 6, q: "Để ghi nhận chi phí cho việc sản xuất, mỗi work center phải liên kết với một", o: ["Controlling account", "Route", "Cost center", "Shop floor control"], a: 3 },
+  { id: 133, ch: 6, q: "Hình ở trên mô tả về các dữ liệu của một", v: "workCenter", o: ["Work center", "Cost center", "BOM", "Route"], a: 1 },
+  { id: 134, ch: 6, q: "Trong hình ở trên, ASSY1000, INSP1000, PACK1000 là các:", o: ["Work center", "Cost center", "Product routing", "Master Data"], a: 1 },
+  { id: 135, ch: 6, q: "Cost center là công cụ để kiểm soát giá trị/chi phí của", o: ["Financial accounting", "Controlling accounting", "Management accounting", "Câu b và c đúng"], a: 4 },
+  { id: 136, ch: 6, q: "Thời gian thực hiện hoàn tất một operation tại một work center được tính toán từ các loại thời gian sau:", o: ["Setup time", "Processing time", "Teardown time", "Tất cả các lựa chọn đều đúng"], a: 4 },
+  { id: 137, ch: 6, q: "Hình ở trên mô tả về một", v: "routingTable", o: ["Operation", "Routing", "Work Center", "Material"], a: 2 },
+  { id: 138, ch: 6, q: "Trong qui trình sản xuất, các bước từ lúc Production order được release cho đến khi thành phẩm đã được sản xuất xong và nhập kho thường được quản lý bởi hệ thống có tên gọi là", o: ["ERP (Enterprise Resources Planning)", "Shop Floor Control", "Plant Data Collection", "Work Centers"], a: 2 },
+  { id: 139, ch: 6, q: "Planned Order được tạo ra xuất phát từ nhu cầu của", o: ["Fulfillment", "Materials Planning", "Project systems", "Tất cả các lựa chọn đều đúng"], a: 4 },
+  { id: 140, ch: 6, q: "Trong qui trình sản xuất, tiếp theo bước Release Production Order sẽ phải là bước", o: ["Authorize (phê duyệt) production order", "Nguyên vật liệu cần để sản xuất được làm thủ tục xuất kho (goods issue)", "Confirmation", "Cost Settle"], a: 2 },
+  { id: 141, ch: 6, q: "Trong qui trình sản xuất, tiếp theo bước Confirmation sẽ phải là bước", o: ["Cost Settle", "Nguyên vật liệu cần để sản xuất được làm thủ tục xuất kho (goods issue)", "Thành phẩm (finished goods) được làm thủ tục nhập kho (goods receipt)", "Request for Production"], a: 3 },
+  { id: 142, ch: 6, q: "Các master data nào sau đây không được sử dụng trong qui trình sản xuất", o: ["PRT (Production Resource Tools)", "Material", "Work Center", "Không có lựa chọn nào đúng"], a: 4 },
+  { id: 143, ch: 6, q: "Planned order không thể được chuyển thành", o: ["Sales order", "Purchasing order", "Production order", "Không có lựa chọn nào đúng"], a: 1 },
+  { id: 144, ch: 6, q: "Document nào sau đây được tạo ra trong qui trình sản xuất", o: ["Planned order", "Production order", "Material documents", "Tất cả lựa chọn đều đúng"], a: 4 },
+  { id: 145, ch: 6, q: "Document nào sau đây không được tạo ra trong qui trình sản xuất", o: ["Financial accounting (FI) documents", "Controlling accounting (CO) documents", "Material documents", "Không có lựa chọn nào đúng"], a: 4 },
+  { id: 146, ch: 6, q: "(Tiếp theo câu 140 trong đề gốc) Bước tiếp theo bước Release Production Order sẽ phải là bước:", o: ["Authorize (phê duyệt) production order", "Nguyên vật liệu cần để sản xuất được làm thủ tục xuất kho (goods issue)", "Confirmation", "Cost Settle"], a: 2 },
+  { id: 147, ch: 6, q: "Loại data nào sau đây là transaction data được tạo ra trong qui trình sản xuất", o: ["Finished goods", "Các routing, work center và cost center", "Các documents như planned order, accounting documents, material documents", "Materials"], a: 3 },
+  { id: 148, ch: 6, q: "Sau khi được production manager phê duyệt (authorize), production order sẽ được", o: ["Released", "Chuyển hóa thành planned order", "Confirmation", "Cost settle"], a: 1 },
+  { id: 149, ch: 6, q: "Trong qui trình sản xuất, kết xuất (outcome) của bước Request Production sẽ là", o: ["Production order", "Purchasing order", "Planned order", "Procure order"], a: 3 },
+  { id: 150, ch: 6, q: "Planned order có ý nghĩa tương tự như transaction document nào sau đây trong qui trình mua vật tư?", o: ["Request for quotation", "Purchase requisition", "Purchase order", "Quotation"], a: 2 },
+  { id: 151, ch: 6, q: "Hình ở trên mô tả về bước nào trong qui trình sản xuất ?", v: "ttdo151", o: ["Request for production", "Production", "Manufacturing", "Material Requirement Planning (MRP)"], a: 1 },
+  { id: 152, ch: 6, q: "Master data nào sau đây không được sử dụng trong một Planned order", o: ["Materials", "Bill Of Materials (BOM)", "Routings", "Không có lựa chọn nào đúng"], a: 4 },
+  { id: 153, ch: 6, q: "Document nào sau đây không được tạo ra trong bước Request Production", o: ["Production order", "Financial accounting (FI) documents", "Controlling accounting (CO) documents", "Tất cả lựa chọn đều đúng"], a: 4 },
+  { id: 154, ch: 6, q: "Trong qui trình sản xuất, transaction document nào có thể được tạo ra sau bước Authorize Production?", o: ["Planned order", "Controlling document", "Production order", "Goods Issue"], a: 3 },
+  { id: 155, ch: 6, q: "Trong qui trình sản xuất, bước Authorize production sẽ xem xét các document nào?", o: ["Planned order", "Controlling document", "Production order", "Goods Issue"], a: 1 },
+  { id: 156, ch: 6, q: "Production order có thể được tạo ra mà không cần phải tạo (/refer) từ planned order trước đó. Phát biểu này đúng hay sai?", o: ["Đúng", "Sai"], a: 1 },
+  { id: 157, ch: 6, q: "Hình ở trên mô tả về bước nào trong qui trình sản xuất ?", v: "ttdo157", o: ["Request for production", "Authorize production", "Production", "Cost settle"], a: 2 },
+  { id: 158, ch: 6, q: "Hình ở trên mô tả về", v: "data158", o: ["Purchase requisition", "Purchase order", "Planned order", "Production order"], a: 4 },
+  { id: 159, ch: 6, q: "Hình ở trên mô tả về", v: "data159", o: ["Purchase requisition", "Purchase order", "Planned order", "Production order"], a: 3 },
+  { id: 160, ch: 6, q: "Để biết được quá trình thực hiện sản xuất (manufacturing) đang ở giai đoạn nào (cụ thể là production order đã released chưa? Đã được confirm chưa? Thành phẩm đã nhập kho chưa? ...), ta cần phải kiểm tra", o: ["Planned order tạo ra lúc đầu", "Status của Production order, qua đó status = CRTD cho biết Production order chỉ mới được tạo ra, status = PREL cho biết một phần của Production order đã được released, status = REL cho biết toàn bộ Production order đã được released, status = PCNF cho biết đã sản xuất xong một phần, ...", "Production order record history", "Production settle documents"], a: 2 },
+  { id: 161, ch: 6, q: "Hình ở trên mô tả về cấu trúc của", v: "prodOrderStruct161", o: ["Purchase order", "Planned order", "Production order", "Procure order"], a: 3 },
+  { id: 162, ch: 6, q: "Nơi mà các thao tác sản xuất được diễn ra gọi là", o: ["Plant", "Storage location", "Work place", "Shop floor"], a: 4 },
+  { id: 163, ch: 6, q: "Thao tác ghi nhận số lượng thành phẩm đã được sản xuất thành công gọi là thao tác", o: ["Confirmation", "Settled", "Goods receipt", "Order closing"], a: 1 },
+  { id: 164, ch: 6, q: "Phát biểu nào sau đây là sai", o: ["Một planned order có thể được chuyển hóa (convert) thành một production order", "Một planned order có thể được chuyển hóa (convert) thành nhiều production order", "Nhiều planned order có thể được chuyển hóa (convert) thành một production order", "Không có lựa chọn nào sai"], a: 4 },
+  { id: 165, ch: 6, q: "Các công việc nào sau đây có thể là outcome của bước tạo Production order", o: ["Availability check", "Preliminary costing", "Purchase requisitions generating", "Tất cả các lựa chọn đều đúng"], a: 4 },
+  { id: 166, ch: 6, q: "Các công việc nào sau đây có thể là outcome của bước tạo Production order", o: ["Availability check", "Scheduling", "Reservations", "Tất cả các lựa chọn đều đúng"], a: 4 },
+  { id: 167, ch: 6, q: "Thao tác availability check được thực hiện khi tạo production order nhằm", o: ["Đảm bảo production order có thể thực hiện được", "Kiểm tra nguyên vật liệu có đáp ứng được cho việc sản xuất", "Kiểm tra nguyên vật liệu, PRT (Production Resource Tools), năng lực (capacity) có đáp ứng được cho việc sản xuất", "Kiểm tra tính khả thi của dây chuyền sản xuất"], a: 3 },
+  { id: 168, ch: 6, q: "Việc tạo các purchase requisition được tự động thực hiện khi tạo production order là do trong các vật tư cần dùng cho sản xuất có các vật tư thuộc loại", o: ["Non-stock item", "Stock item", "Text item", "Document item"], a: 1 },
+  { id: 169, ch: 6, q: "Việc phải theo dõi các chi phí liên quan đến production order (chi phí nguyên vật liệu dùng để sản xuất, chi phí nhân công, ...), khiến production order có vai trò như một", o: ["Cost Object", "Cost Center", "Purchase order", "Account assignment document"], a: 1 },
+  { id: 170, ch: 6, q: "Trong routing sản xuất ra sản phẩm A, có một vật tư (component) cần được gia công bởi một công ty khác (sơn tĩnh điện chẳng hạn, và vật tư này sau khi được gia công sẽ được sử dụng để sản xuất ra A). Khi đó, việc tạo production order để sản xuất A sẽ tự động tạo ra", o: ["Availability check", "Purchase order", "Purchase requisition", "Requirement order"], a: 3 },
+  { id: 171, ch: 6, q: "Khi tạo production order, thao tác preliminary costing sẽ tự động được thực hiện, thao tác này xác định giá trị ban đầu của production order dựa vào", o: ["Giá trị các vật tư được sử dụng để sản xuất", "Chi phí sản xuất được mô tả trong routing của sản phẩm sẽ được sản xuất", "Accounting assignment", "Lựa chọn a và b đúng"], a: 4 },
+  { id: 172, ch: 6, q: "Hình ở trên mô tả về thao tác", v: "costEst172", o: ["Preliminary costing", "Production costing", "Cost Settling", "Conditional costing"], a: 1 },
+  { id: 173, ch: 6, q: "Nếu một production order được tạo ra nhưng chưa release thì thao tác nào sau đây không thể thực hiện được", o: ["Goods movement", "Confirmation", "Settle", "Tất cả lựa chọn đều đúng"], a: 4 },
+  { id: 174, ch: 6, q: "Trong qui trình sản xuất, hình trên mô tả về bước", v: "ttdo174", o: ["Material planning", "Goods issue", "Goods receipt", "Material reservation"], a: 2 },
+  { id: 175, ch: 6, q: "Trong qui trình sản xuất, hình trên thể hiện các dữ liệu của document nào sau đây.", v: "data175", o: ["Production order", "Material master", "Goods Issue", "Material Reservation"], a: 3 },
+  { id: 176, ch: 6, q: "Trong qui trình sản xuất, Backflushing là thuật ngữ nói về việc", o: ["Production order sẽ được tự động release khi được tạo ra (đã nhập đủ thông tin)", "Thao tác goods issue được tự động kích hoạt khi production order được release để chuẩn bị nguyên vật liệu cho sản xuất", "Thao tác goods issue được tự động kích hoạt khi production order được confirm", "Production order sẽ được tự động confirm khi được tạo ra (đã nhập đủ thông tin)"], a: 3 },
+  { id: 177, ch: 6, q: "Trong qui trình sản xuất, bước nào sau đây có outcome phức tạp nhất (tác động nhiều nhất đến hệ thống ERP)", o: ["Production order authorize", "Goods issue", "Request of Production", "Confirmation"], a: 2 },
+  { id: 178, ch: 6, q: "Trong qui trình sản xuất, khi goods issue được thực hiện, cặp tài khoản nào sau đây thay đổi như mô tả", o: ["Tài khoản kho ghi credit, Tài khoản Raw Material Consumption expense ghi debit", "Tài khoản kho ghi debit, Tài khoản Raw Material Consumption expense ghi credit", "Tài khoản kho thành phẩm ghi credit, Tài khoản kho nguyên vật liệu ghi debit", "Tài khoản kho thành phẩm ghi debit, Tài khoản kho nguyên vật liệu ghi credit"], a: 1 },
+  { id: 179, ch: 6, q: "Hình trên mô tả tác động của bước nào trong qui trình sản xuất đến FI?", v: "acct179", o: ["Production order được confirm (sản xuất xong)", "Production order được định giá sau khi sản xuất xong", "Goods Issue", "Goods Receipt"], a: 3 },
+  { id: 180, ch: 6, q: "Sau khi việc sản xuất đã hoàn tất (các thành phẩm vừa được tạo ra), nhân viên có liên quan phải thực hiện ngay thao tác", o: ["Cost settle", "Confirmation", "Goods receipt", "Production release"], a: 2 },
+  { id: 181, ch: 6, q: "Các data được mô tả ở trên (Quantities, Operations completed, Durations, Work center, Personnel data) là data của bước nào trong qui trình sản xuất ?", o: ["Production release", "Production in process", "Confirmation", "Goods receipt: Nhập thành phẩm đã sản xuất xong về kho"], a: 3 },
+  { id: 182, ch: 6, q: "Trong qui trình sản xuất, chi phí sản xuất cuối cùng (giá trị của production order) được tính từ chi phí nhân công và chi phí nguyên vật liệu, trong đó chi phí nhân công được xác định tại các", o: ["Cost Center", "Cost Center gắn với Work Center", "Cost Center gắn với Routing", "Routing"], a: 2 },
+  { id: 183, ch: 6, q: "Hình trên thể hiện sự quản lý về mặt kế toán (quản trị) sau khi bước confirmation được thực thi. Qua đó,", v: "acct183", o: ["Chi phí nhân công (labor) được ghi có (debit) vào production order và ghi nợ (credit) vào các cost center của các work center.", "Chi phí nhân công (labor) được ghi nợ (credit) vào production order và ghi có (debit) vào các cost center của các work center.", "Chi phí nhân công (labor) được ghi có (debit) vào production order và ghi có (debit) vào các cost center của các work center.", "Chi phí nhân công (labor) được ghi nợ (credit) vào production order và ghi nợ (credit) vào các cost center của các work center."], a: 1 },
+  { id: 184, ch: 6, q: "Trong qui trình sản xuất, sau khi production order đã được confirm (fully hoặc partial), bước nào sau đây phải được thực hiện ngay sau đó", o: ["Release", "Goods Receipt", "Cost Settle", "Goods Issue"], a: 2 },
+  { id: 185, ch: 6, q: "Trong qui trình sản xuất, hình ở trên thể hiện nội dung của bước", v: "ttdo185", o: ["Production", "Confirmation", "Cost settle", "Goods Receipt"], a: 4 },
+  { id: 186, ch: 6, q: "Khi thành phẩm (finished goods) đã được nhập kho (goods receipt), các tài khoản nào sau đây thay đổi", o: ["Tài khoản kho (inventory account) ghi có (debit), Tài khoản manufacturing output settlement account (còn gọi là cost of goods manufactured account) ghi nợ (credit).", "Tài khoản kho (inventory account) ghi nợ (credit), Tài khoản manufacturing output settlement account (còn gọi là cost of goods manufactured account) ghi có (debit).", "Tài khoản kho (inventory account) ghi có (debit), Tài khoản Production order ghi nợ (credit).", "Tài khoản kho (inventory account) ghi nợ (credit), Tài khoản Production order ghi có (debit)."], a: 1 },
+  { id: 187, ch: 6, q: "Hình trên thể hiện tác động đến kế toán tài chính (FI) của bước nào sau đây trong qui trình sản xuất ?", v: "acct187", o: ["Goods receipt", "Confirmation", "Cost settling", "Goods issue"], a: 1 },
+  { id: 188, ch: 6, q: "Hình trên thể hiện tác động đến kế toán quản trị (Controlling accounting) của bước nào sau đây trong qui trình sản xuất ?", v: "acct183", o: ["Goods receipt", "Confirmation", "Cost settling", "Goods issue"], a: 2 },
+  { id: 189, ch: 6, q: "Trong qui trình sản xuất, sau khi thực hiện bước goods receipt, status (trạng thái) của production order sẽ ghi nhận", o: ["Released", "Confirmed", "Approved", "Delivered hay partially delivered"], a: 4 },
+  { id: 190, ch: 6, q: "Trong qui trình sản xuất, các loại chi phí như chi phí bảo dưỡng nhà xưởng, dây chuyền sản xuất, lương nhân viên quản lý, ... được gọi là ... vì các chi phí này không được tính trực tiếp vào cho từng production order cụ thể.", o: ["Cost Objects", "Direct costs", "Indirect costs, hay còn gọi là overhead costs", "Cost Centers"], a: 3 },
+  { id: 191, ch: 6, q: "Work-In-Process (WIP) inventory account là tài khoản dùng để ghi nhận", o: ["Giá trị của nguyên vật liệu đang được dùng để sản xuất", "Giá trị của thành phẩm đã được sản xuất nhưng chưa nhập kho", "Giá trị của thành phẩm đang được sản xuất", "Giá trị của nguyên vật liệu sẽ dùng để sản xuất"], a: 1 },
+  { id: 192, ch: 6, q: "Bước cuối cùng trong qui trình sản xuất là bước", o: ["Cost settle", "Confirmation", "Completion", "Goods receipt"], a: 3 },
+  { id: 193, ch: 6, q: "Production order sẽ có status (trạng thái) là Closed (CLSD) nếu các bước nào sau đây đã được thực hiện", o: ["Released & Confirmed", "Confirmed & Completed", "Completed & Settled", "Completed"], a: 3 },
+  { id: 194, ch: 6, q: "Trước khi ở trạng thái Closed (CLSD), production phải ở trạng thái nào sau đây trước", o: ["TECO", "CRTD", "PREL", "PDLV"], a: 1 },
+  { id: 195, ch: 6, q: "Hình trên thể hiện kết quả của bước", v: "sop195", o: ["Forecast", "SOP (Sales and Operations Plan)", "MPS (Master Product Schedule)", "MRP (Materials Requirement Planning)"], a: 2 },
+  { id: 196, ch: 6, q: "Cũng trong hình ở câu 195, các con số ở dòng Stock level âm & giảm dần là vì", v: "sop195", o: ["Đã có kế hoạch sản xuất nhưng chưa có kế hoạch bán hàng tương ứng", "Đã có kế hoạch bán hàng nhưng chưa có kế hoạch sản xuất", "Đã có kế hoạch sản xuất nhưng chưa có kế hoạch lưu trữ hàng tồn kho", "Tất cả các lựa chọn đều đúng"], a: 2 },
+  { id: 197, ch: 6, q: "Sau khi thực hiện SOP (Sales and Operations Plan), hệ thống ERP đã có được các planning data về", o: ["Sales plan", "Production plan", "Stock level plan & target days' supply", "Tất cả các lựa chọn đều đúng"], a: 4 },
+  { id: 198, ch: 6, q: "Quá trình chuyển data từ SOP (Sales and Operations Plan) sang Demand Management sẽ tạo ra các", o: ["PIR (Planned Independent Requirements)", "CIR (Customer Independent Requirements)", "Planned order", "Production planning data"], a: 1 },
+  { id: 199, ch: 6, q: "Hình trên thể hiện", v: "pir199", o: ["CIR (Customer Independent Requirements) của các vật tư DXTR1000, DXTR2000, DXTR3000", "PIR (Planned Independent Requirements) của các vật tư DXTR1000, DXTR2000, DXTR3000", "Production planned của các vật tư DXTR1000, DXTR2000, DXTR3000", "SOP (Sales & Operations Planning) của các vật tư DXTR1000, DXTR2000, DXTR3000"], a: 2 },
+  { id: 200, ch: 6, q: "Quá trình thực hiện MPS/MRP sẽ tạo ra các", o: ["CIR (Customer Independent Requirements)", "PIR (Planned Independent Requirements)", "Planned order", "Production order"], a: 3 },
+  { id: 201, ch: 3, q: "Để kiểm tra hàng tồn kho tại thời điểm hiện tại, ta chỉ cần sử dụng T-Code", o: ["MMBE", "MD04", "MM03", "VL01N"], a: 1 },
+  { id: 202, ch: 3, q: "Để kiểm tra hàng tồn kho tại một thời điểm trong tương lai, ta sử dụng T-Code", o: ["MMBE", "MD04", "MM03", "VL01N"], a: 2 },
+  { id: 203, ch: 3, q: "Để tạo một sales order mới, ta sử dụng T-Code", o: ["VD01", "VA01", "MM01", "VL01N"], a: 2 },
+  { id: 204, ch: 3, q: "Để tạo một khách hàng mới, ta sử dụng T-Code", o: ["VD01", "VA01", "MM01", "VL01N"], a: 1 },
+  { id: 205, ch: 3, q: "Để tạo một vật tư mới, ta sử dụng T-Code", o: ["VD01", "VA01", "MM01", "VL01N"], a: 3 },
+  { id: 206, ch: 3, q: "Để tạo một outbound delivery document mới, ta sử dụng T-Code", o: ["VD01", "VA01", "MM01", "VL01N"], a: 4 },
+  { id: 207, ch: 3, q: "Để tạo một customer inquiry mới, ta sử dụng T-Code", o: ["VA01", "VA11", "VA21", "VD01"], a: 2 },
+  { id: 208, ch: 3, q: "Để tạo một Quotation mới, ta sử dụng T-Code", o: ["VA01", "VA11", "VA21", "VD01"], a: 3 },
+  { id: 209, ch: 6, q: "Ba bước cuối cùng của quy trình material planning theo trình tự là:", o: ["Sales and operations planning, Disaggregation, Materials requirements planning.", "Sales and operations planning, Demand management, Disaggregation.", "Disaggregation, Demand management, Materials requirements planning.", "Disaggregation, Demand management, Sales and operations planning."], a: 1 },
+  { id: 210, ch: 6, q: "Cho biết phát biểu nào sau đây là chính xác nhất khi đề cập đến rough-cut plan", o: ["The planning is usually at a high level and is not very precise.", "The planning is usually at a highly aggregated level and is not very precise.", "The planning is usually at a high level and is very precise.", "The planning is usually at a highly aggregated level and is very precise."], a: 2 },
+  { id: 211, ch: 6, q: "Trong các yếu tố của bước SOP, Data bao gồm:", o: ["Organizational data, Master data, Transaction data, Events affecting demand, Sales plan", "Organizational data, Master data, Transaction data, User input, Production plan", "Organizational data, Master data, Transaction data, Events affecting demand, Production plan", "Organizational data, Master data, Transaction data, User input, Sales plan"], a: 4 },
+  { id: 212, ch: 1, q: "Các hoạt động theo trình tự Locate materials, Prepare shipment, Ship to customer thuộc về quy trình:", o: ["Procurement", "Production", "Material Planning", "Fulfillment"], a: 4 },
+  { id: 213, ch: 1, q: "Các hoạt động theo trình tự Request materials, Locate materials, Issue materials thuộc về quy trình:", o: ["Procurement", "Production", "Material Planning", "Fulfillment"], a: 2 },
+  { id: 214, ch: 6, q: "Liên quan đến dữ liệu trong bước SOP, hãy cho biết User input bao gồm những thông tin nào?", o: ["Verify data, Sales plan, Planning assumptions and parameters", "Verify data, Sales plan, Historical sales data", "Sales plan, Planning assumptions and parameters, Distribution channel", "Verify data, Historical sales data, Planning assumptions and parameters"], a: 1 },
+  { id: 215, ch: 6, q: "Liên quan đến dữ liệu trong bước SOP, hãy cho biết Organizational data bao gồm những thông tin nào?", o: ["Sales organization, Distribution channel, Profitability analysis", "Sales organization, Distribution channel, Plant", "Sales organization, Distribution channel, Product groups", "Sales organization, Distribution channel, Sales plan"], a: 2 },
+  { id: 216, ch: 6, q: "Phát biểu nào sau đây SAI về Scheduling Times", o: ["Interoperation time is the time required to move materials from one work center to another.", "In-house production time is the time needed to produce the material in house.", "Planned delivery time is the time needed to obtain the material if it is externally procured.", "Setup time is the time required to complete operations in the work centers."], a: 4 },
+  { id: 217, ch: 3, q: "Phát hiện một phát biểu SAI trong các phát biểu sau:", o: ["Although the accounts in a COA can be used by more than one company, each company uses the account in different ways.", "GBI has created a custom COA - GL00 - which it uses as the operative COA for all the companies in its enterprise.", "The first data element in the COA segment is the account group, which groups together accounts with similar characteristics.", "The general ledger is an instantiation of the COA for a particular company and can include some or all of the accounts in the COA."], a: 1 },
+  { id: 218, ch: 3, q: "Tìm phát biểu ĐÚNG khi đề cập đến thông tin thuộc về COA segment(client):", o: ["Long text, Field status group, Balance sheet or income statement account", "Account group, Short text, Balance sheet or income statement account", "Account number, Short text, Line item display.", "Account group, Short text, Line item display."], a: 2 },
+  { id: 219, ch: 3, q: "Cho biết phát biểu ĐÚNG khi đề cập đến thông tin thuộc về Company code segment", o: ["Field status group, Tax related data, Account currency", "Field status group, Account group, Reconciliation account", "Tax related data, Account currency, Short text", "Tax related data, Account currency, Long text"], a: 1 },
+  { id: 220, ch: 3, q: "Cho biết thông tin ĐÚNG khi đề cập đến Liquid assets:", o: ["Receivables, Inventory - Raw materials, Land", "Prepaid expenses, Cash/Bank, Payables", "Loans, Building, Prepaid expenses", "Receivables, Cash/Bank, Prepaid expenses"], a: 4 },
+  { id: 221, ch: 3, q: "Phát biểu nào sau đây SAI:", o: ["Owner's equity refers to the owner's share of the company's assets.", "Liabilities are what the company owns, such as cash, inventory of materials, land, buildings, and money owed to the company by its customers (receivables).", "Revenues are the monies the company earns by selling its products and services", "Expenses are the costs associated with creating and selling those products and services."], a: 2 },
+  { id: 222, ch: 3, q: "Xác định phát biểu ĐÚNG khi đề cập đến Master Data:", o: ["The general ledger includes many accounts that companies use to record accounting data.", "There are two types of charts of accounts: operative COA, country-specific COA", "COA account data include a COA or client segment.", "A chart of accounts is a list of accounts that can be included in a general ledger."], a: 4 },
+  { id: 223, ch: 1, q: "Xác định phát biểu SAI khi đề cập đến Client-Server Architecture", o: ["Much of the work you do on the Internet uses a three-tier architecture.", "Desktop applications consist of three layers: presentation layer, application layer, and data layer.", "Desktop applications consist of three layers. These layers are contained in various systems.", "Through your browser, you connect to many systems that provide a variety of capabilities."], a: 3 },
+  { id: 224, ch: 1, q: "Xác định phát biểu SAI khi đề cập đến Service-Oriented Architecture", o: ["Client-server systems are technical capabilities that allow systems to connect with one another through standardized interfaces.", "By using Web services, companies could now integrate multiple client-server applications and create enterprise mash-ups, or composite applications.", "By using SOA to integrate and expose the business processes and data inside an ES, companies can now create new composite applications quickly and inexpensively.", "SOA enables companies to build composite applications on top of their existing three-tier client-server applications without changing the underlying applications."], a: 1 },
+  { id: 225, ch: 1, q: "Xác định phát biểu SAI khi đề cập đến ERP:", o: ["The collection of these inter-company systems and the underlying intracompany ERP system is called an application suite.", "Product lifecycle management (PLM) systems help companies administer the processes of research, design, and product management.", "Customer relationship management (CRM) systems connect a company's ERP system to those of its customers.", "ERP systems provide companies with capabilities to manage marketing, sales, and customer service."], a: 4 },
+  { id: 226, ch: 2, q: "Trong ES application suite, chuỗi kết nối trực tiếp nào đúng trong các chuỗi kết nối sau:", o: ["PLM → SCM → CRM → ERP", "SRM → CRM → SCM → ERP", "PLM → ERP → CRM → SCM", "ERP → PLM → SRM → SCM"], a: 3 },
+  { id: 227, ch: 2, q: "Tìm phát biểu SAI trong các phát biểu liên quan đến Data In Enterprise System", o: ["Data in an ERP system are used to represent the logical system.", "There are three types of data in an ERP system: organizational data, master data, and transaction data.", "Organizational data are used to represent the structure of an enterprise.", "There are 3 organizational data elements including client, company code, and plant."], a: 1 },
+  { id: 228, ch: 2, q: "Phát biểu nào ĐÚNG trong các phát biểu sau", o: ["A client is the second organizational level in SAP ERP.", "Accounting statements required for legal reporting purposes are maintained at the company code level.", "A client can have multiple company codes, but a company code must belong to only one client.", "GBI operates six plants for the manufacture and storage of bicycles and accessories"], a: 3 },
+  { id: 229, ch: 2, q: "Các chức năng \"Production planning is carried out\"; \"Service or maintenance is performed\"; \"Products and services are created\" thuộc về thành phần tổ chức nào?", o: ["Client", "Plant", "Company code", "Không thuộc 3 thành phần tổ chức trên."], a: 2 },
+  { id: 230, ch: 2, q: "Xác định phát biểu SAI trong các phát biểu sau:", o: ["The most commonly used master data in an organization is the material master.", "The procurement process buys materials, the production process makes materials, and the fulfillment process sells materials.", "The production process utilizes data concerning product availability and shipping conditions", "To manage these data, the material master groups them into different categories or views"], a: 3 },
+  { id: 231, ch: 2, q: "Phát biểu \"HALB are typically produced in-house from other materials (e.g., raw materials) and are used in the production of a finished good.\" thuộc về:", o: ["Raw materials", "Trading goods", "Semifinished goods", "Finished goods"], a: 3 },
+  { id: 232, ch: 2, q: "Dữ liệu liên quan đến Customer, Vendor, Material thuộc về loại dữ liệu nào?", o: ["Master data", "Org data", "Situational data", "Không thuộc 3 loại dữ liệu trên"], a: 1 },
+  { id: 233, ch: 2, q: "Dữ liệu liên quan đến Plant, Client thuộc về loại dữ liệu nào?", o: ["Situational data", "Org data", "Master data", "Không thuộc 3 loại dữ liệu trên"], a: 2 },
+  { id: 234, ch: 2, q: "Phát biểu nào sau đây SAI", o: ["Documents typically consist of two sections, a header section and a detail or line item section.", "FI and CO documents record the financial impact of process steps.", "Controlling [CO] documents record materials movements.", "The top part of the document is the header."], a: 3 },
+  { id: 235, ch: 2, q: "SAP ERP có bao nhiêu chức năng báo cáo?", o: ["2", "3", "4", "5"], a: 1 },
+  { id: 236, ch: 2, q: "Để phân tích chi tiết dữ liệu, SAP ERP sử dụng hệ thống nào?", o: ["OLTP", "OLAP", "OLTP và OLAP", "Một hệ thống khác với OLTP và OLAP"], a: 2 },
+  { id: 237, ch: 2, q: "Để lưu trữ chi tiết dữ liệu transaction, SAP ERP sử dụng hệ thống nào?", o: ["OLTP", "OLAP", "OLTP và OLAP", "Một hệ thống khác với OLTP và OLAP"], a: 1 },
+  { id: 238, ch: 2, q: "Phát biểu \"GBI simply purchases the helmets from a supplier and resells them to its customers.\" đề cập đến kiểu material nào?", o: ["Finished goods", "Trading goods", "Raw materials", "Semifinished goods."], a: 2 },
+  { id: 239, ch: 2, q: "\"Tube, Seat kit, Frame, Handle bar\" thuộc kiểu material nào?", o: ["Finished goods", "Trading goods", "Raw materials", "Semifinished goods."], a: 3 },
+  { id: 240, ch: 2, q: "\"Knee pads, Repair kit, Air pump\" thuộc kiểu material nào?", o: ["Finished goods", "Raw materials", "Semifinished goods.", "Trading goods"], a: 4 },
+  { id: 241, ch: 2, q: "Xác định phát biểu SAI trong các phát biểu sau:", o: ["Work lists display lists of master data and documents that are generated during the execution of a process.", "A picking due list identifies all customer orders that must be prepared for delivery so that they can be shipped in a timely manner.", "The resulting work list shows three orders that must be picked to ensure that they will be delivered on time.", "Picking is the first step in preparing a shipment."], a: 1 },
+  { id: 242, ch: 2, q: "Chức năng nào có thể được dùng để tạo lại báo cáo cho lần sau:", o: ["Create subtotals", "Modified layout", "Select detail", "Total values"], a: 2 },
+  { id: 243, ch: 2, q: "Phát biểu nào sau đây không chính xác khi đề cập đến Information Systems?", o: ["Flexible analysis allows users to define the content and format of the analysis.", "Standard analysis provides predefined analytics for data in standard information structures.", "The OLTP component of SAP ERP offers reporting via information systems, based on aggregated data in information structures.", "There are two types of information structures standard and user-defined."], a: 3 },
+  { id: 244, ch: 2, q: "Phát biểu nào sau đây SAI khi đề cập đến Business intelligence?", o: ["Hệ thống SAP BW được thiết kế và tối ưu hóa để xử lý số lượng lớn dữ liệu.", "Môi trường OLAP của SAP ERP không thể thực hiện các khả năng phân tích mạnh cần thiết cho kinh doanh thông minh.", "Business intelligence (BI) thu thập và phân tích dữ liệu từ nhiều nguồn khác nhau.", "SAP BW là một hệ thống online."], a: 4 },
+  { id: 245, ch: 4, q: "Trình tự nào sau đây là không hợp lý khi đề cập đến quy trình Procurement?", o: ["Create purchase requisition → Create and send purchase order → Receive materials", "Create and send purchase order → Receive invoice → Receive materials", "Create and send purchase order → Receive materials → Receive invoice", "Receive materials → Receive invoice → Send payment"], a: 2 },
+  { id: 246, ch: 4, q: "Quy trình procurement được xem như là quy trình:", o: ["payment-to-purchase", "purchasing-to-pay", "requisition-to-pay", "requisition-to-purchase"], a: 3 },
+  { id: 247, ch: 4, q: "Trong Organizational Data, dữ liệu bổ sung liên quan đến mua hàng là:", o: ["purchasing locations, purchasing group, purchasing organization", "purchasing group, purchasing organization, storage locations", "purchasing locations, purchasing group, storage organization", "storage organization, storage locations, purchasing group"], a: 2 },
+  { id: 248, ch: 4, q: "Phát biểu nào sau đây là đúng nhất", o: ["A plant can have multiple storage locations, each of which is designated for different purposes.", "A plant can have multiple purchasing locations, each of which is designated for different purposes.", "A plant can have multiple purchasing organization, each of which is designated for different purposes.", "A plant can have multiple storage organization, each of which is designated for different purposes."], a: 1 },
+  { id: 249, ch: 4, q: "Tìm phát biểu SAI trong các phát biểu sau đây:", o: ["Locations range from small bins to entire buildings, depending on the size of the materials being stored.", "A plant must have at least one storage location if it needs to track the quantity and value of materials in its inventory", "Although one plant can have multiple storage locations, each storage location can belong to only one plant", "An enterprise typically track the quantity or value of supplies it purchases for a corporate office."], a: 4 },
+  { id: 250, ch: 4, q: "Chọn phát biểu chính xác nhất về Purchasing Organization", o: ["A purchasing organization is the group within an enterprise that performs strategic activities related to paying for one or more plants.", "A purchasing organization is the unit within an enterprise that performs strategic activities related to purchasing for one or more plants.", "A purchasing organization is the group within an enterprise that performs strategic activities related to purchasing for one or more plants.", "A purchasing organization is the unit within an enterprise that performs strategic activities related to paying for one or more plants."], a: 2 },
+  { id: 251, ch: 4, q: "\"enterprise level, company level, and plant level\" là các mô hình liên quan đến:", o: ["storage locations", "purchasing groups", "purchasing organizations", "hybrid organizations"], a: 3 },
+  { id: 252, ch: 4, q: "\"crossplant model\" còn được gọi là", o: ["enterprise-level purchasing organization", "plant-level purchasing organization", "plant-specific purchasing organization", "company-level purchasing organization"], a: 4 },
+  { id: 253, ch: 4, q: "\"cross-company code purchasing organization\" còn được xem là", o: ["plant-level purchasing organization", "enterprise-level purchasing organization", "enterprise-level code purchasing organization", "company-level purchasing organization"], a: 2 },
+  { id: 254, ch: 4, q: "Phát biểu nào sau đây không chính xác?", o: ["Purchasing organizations are responsible for the strategic aspects of purchasing", "A purchasing group is not always an entity within the company", "Purchasing groups are responsible for the strategic aspects of purchasing", "Purchasing groups carry out the day-to-day purchasing activities."], a: 3 },
+  { id: 255, ch: 4, q: "Dữ liệu quan trọng trong purchasing view là:", o: ["purchasing group, valuation currency, delivery tolerances", "purchasing group, valuation currency, valuation class", "purchasing group, goods receipt processing time, valuation class", "purchasing group, goods receipt processing time, delivery tolerances"], a: 4 },
+  { id: 256, ch: 4, q: "Dữ liệu kế toán bao gồm:", o: ["tax-related data, bank data, payment terms, determining prices", "tax-related data, bank data, payment terms and methods", "tax-related data, bank data, payment terms, verifying invoices", "tax-related data, bank data, communication information"], a: 2 },
+  { id: 257, ch: 4, q: "Phát biểu nào sau đây không chính xác:", o: ["There is no goods receipt for the company itself.", "Under a subcontracting arrangement, a company sends materials to a vendor.", "A service sheet is not a mechanism to record services.", "The entire process takes place within a single organization."], a: 3 },
+  { id: 258, ch: 4, q: "Trong quy trình Procurement, trình tự nào sau đây là không chính xác:", o: ["Stock material → Account assignment → With material master record", "Account assignment → Automatic account assignment → Stock account", "Stock material → With material master record → Account assignment", "Enter account assignment category → Manual account assignment → Consumption account"], a: 1 },
+  { id: 259, ch: 4, q: "Phát biểu nào sau đây SAI:", o: ["The four common goods movements are goods receipt, goods issue, stock transfer, and transfer posting.", "Goods movement records the receipt of materials into storage, which results in an increase in inventory quantity.", "The accounting document will identify the various general ledger accounts that are updated.", "A stock transfer is used to move goods from one location to another within the organization."], a: 2 },
+  { id: 260, ch: 4, q: "Trình tự nào sau đây không chính xác khi đề cập đến quy trình chi tiết của Procurement:", o: ["Goods receipt → Invoice verification → Payment processing", "Vendor selection and evaluation → Purchase order processing → Good receipt", "Determine source of supply → Vendor selection and evaluation → Purchase order processing", "Invoice verification → Goods receipt → Payment processing"], a: 4 },
+  { id: 261, ch: 6, q: "Phát biểu nào sau đây không chính xác?", o: ["Each unit produced is a \"discrete\" unit, meaning it is distinct from other units and it can be counted.", "Process manufacturing refers to the production of materials such as paint, chemicals, and beverages that are not manufactured in individual units.", "In discrete manufacturing, the same material is produced repeatedly over an extended period of time at a relatively constant rate.", "The component materials cannot be identified after production because they are mixed together in the final product."], a: 3 },
+  { id: 262, ch: 6, q: "Phát biểu nào sau đây không chính xác?", o: ["Repetitive manufacturing refers to the production of materials such as paint, chemicals, and beverages that are not manufactured in individual units.", "Among the most common production processes are discrete, repetitive, and process manufacturing.", "The component materials cannot be identified after production because they are mixed together in the final product.", "The production process consists of the various steps and activities involved with the manufacture or assembly of finished goods and semifinished goods."], a: 1 },
+  { id: 263, ch: 6, q: "\"Quy trình sản xuất được khởi động bởi một nhu cầu để tăng tồn kho\" là phát biểu liên quan đến:", o: ["increase-to-order", "make-to-order", "increase-to-stock", "make-to-stock"], a: 4 },
+  { id: 264, ch: 6, q: "Trong quy trình sản xuất cơ bản (basic production), trình tự nào sau đây là không hợp lý?", o: ["Issue raw materials → Create product → Receive finished goods", "Authorize production → Request production → Issue raw materials", "Request production → Authorize production → Issue raw materials", "Request production → Authorize production → Issue raw materials → Create product"], a: 2 },
+  { id: 265, ch: 3, q: "Vai trò của các quy trình kế toán là để:", o: ["record the accounting consequences of the various process steps", "record the financial consequences of the various process steps", "get the accounting consequences of the various process steps", "get financial consequences of the various process steps"], a: 2 },
+  { id: 266, ch: 3, q: "Các quy trình kế toán được phân thành hai loại chủ yếu là:", o: ["financial accounting and accounting management", "financial management and management accounting", "financial accounting and management accounting", "financial management and accounting management"], a: 3 },
+  { id: 267, ch: 3, q: "Trong những thông tin sau, thông tin nào thuộc Financial accounting:", o: ["Legal reporting (financial statements), Managing the firm with regard to costs and revenues.", "Tracking financial impact of processes, Defined by management needs.", "Defined by laws and regulations, Communicate with investors.", "External, Managing the firm with regard to costs and revenues."], a: 3 },
+  { id: 268, ch: 3, q: "Trong những thông tin sau, thông tin nào thuộc Management accounting?", o: ["Legal reporting, Defined by management needs", "Managing the firm with regard to costs and revenues, Defined by management needs", "Communicate with investors, Legal reporting (financial statements)", "Tracking financial impact of processes, Managing the firm with regard to costs and revenues"], a: 2 },
+  { id: 269, ch: 3, q: "Tìm phát biểu SAI trong các phát biểu sau:", o: ["Typical financial statements are the balance sheet, income statement, and statement of cash flow", "Bank ledger accounting is concerned with recording data associated with bank transactions.", "A statement of cash flow displays all cash receipts and payments over a specified period of time.", "An income statement is a snapshot of the organization at a point in time."], a: 4 },
+  { id: 270, ch: 3, q: "Tìm phát biểu SAI trong các phát biểu sau:", o: ["Accounts payable accounting is associated with the procurement process.", "Accounts receivables accounting is used to record the financial impacts of business process steps.", "General ledger (GL) contains much of the data needed for financial reporting.", "Bank ledger accounting is concerned with recording data associated with bank transactions."], a: 2 },
+  { id: 271, ch: 3, q: "Các quy trình chủ yếu trong kế toán tài chính là:", o: ["General accounting; Accounts receivable accounting; Accounts payable accounting; Asset accounting; Bank ledger accounting", "General ledger accounting; Accounts receivable accounting; Accounts payment accounting; Asset accounting; Bank ledger accounting", "General ledger accounting; Accounts receivable accounting; Accounts payable accounting; Asset accounting; Banking ledger accounting", "General ledger accounting; Accounts receivable accounting; Accounts payable accounting; Asset accounting; Bank ledger accounting"], a: 4 },
+  { id: 272, ch: 3, q: "\"income statement\" còn gọi là:", o: ["profit and loss statement", "balance sheet", "statement of cash flow", "bank ledger accounting"], a: 1 },
+  { id: 273, ch: 3, q: "\"The global GBI enterprise\" được biểu diễn bởi:", o: ["a company code", "a company", "a client", "a segment"], a: 3 },
+  { id: 274, ch: 3, q: "Các tài khoản trong \"operative COA\" được ánh xạ vào:", o: ["operational accounts in country-specific charts of account", "alternative accounts in country-specific charts of account", "operative accounts in country-specific charts of account", "operative or operational accounts in country-specific charts of account"], a: 2 },
+  { id: 275, ch: 3, q: "Trong các phát biểu sau, phát biểu nào sau đây là chính xác nhất:", o: ["All enterprises must maintain a country-specific COA in order to record financial data.", "All enterprises must maintain a group COA in order to record financial data.", "All enterprises must maintain an operative COA in order to record financial data.", "All enterprises must maintain an operative COA in order to record accounting data."], a: 3 },
+  { id: 276, ch: 1, q: "Which term represents what a company owns, such as cash, inventory of materials, and buildings?", o: ["Liabilities", "Equity", "Assets", "Revenues"], a: 3 },
+  { id: 277, ch: 1, q: "Which of the following statements about business processes is true?", o: ["They are executed across multiple functions", "They are initiated by some type of trigger", "They involve multiple steps", "All of the above"], a: 4 },
+  { id: 278, ch: 5, q: "Which of the following statements regarding reconciliation accounts are not true?", o: ["Data are posted directly into them", "Data are automatically posted into them after they are posted to the corresponding sub-ledger", "The reconciliation account includes the sum of the postings of the sub-ledgers.", "None of the above"], a: 1 },
+  { id: 279, ch: 5, q: "…… indicates the financial condition of a company at a specific point in time", o: ["Income Statement.", "Balance Sheet", "Chart of Accounts", "Statement of Income"], a: 2 },
+  { id: 280, ch: 3, q: "In order to produce X milk products, Vinamilk company needs to import milk powder Y from supplier Z. Y in SAP ERP is called", o: ["Raw material", "Semi-finished goods", "Finished goods", "Trading goods"], a: 1 },
+  { id: 281, ch: 3, q: "In order to start the order-to-cash process, which document could be received from customer before? (Choose the best option)", o: ["Quotation", "Customer Inquiry", "Purchase order", "Sales document"], a: 3 },
+  { id: 282, ch: 3, q: "Fulfillment tasks in SAP system are done by the staffs from", o: ["Sales & Distribution (SD) department", "Financial Accounting (FI) department", "Materials Management (MM) department", "All of above"], a: 4 },
+  { id: 283, ch: 4, q: "Which documents are transaction data which created from procure-to-pay process?", o: ["Customer inquiry, Quotation, Sales order, Outbound delivery document, Packing list, Goods issue, Invoice, Confirmation of Payment", "Purchase requisition, Request for quotation, Quotation, Purchase order, Goods receipt, Packing list, Invoice, Confirmation of payment.", "Purchase requisition, planned order, production order, goods receipt, goods issue", "None of above"], a: 2 },
+  { id: 284, ch: 6, q: "…… is concerned with matching the demand for materials in the organization with the supply", o: ["Business Planning", "The Silo Effect", "Project Management", "Material Planning"], a: 4 },
+  { id: 285, ch: 3, q: "Master data that companies use to determine the selling prices of their products", o: ["Pricing Conditions", "Output Conditions", "Shipping Point", "Partner Functions"], a: 1 },
+  { id: 286, ch: 5, q: "Which of the following statements are NOT true", o: ["Accounts receivable accounting is concerned with customers.", "Expenses are what the company owes to others, including money owed to vendors and loans from financial institutions", "Accounts payable accounting is not associated with the fulfillment process.", "Within accounts receivable accounting, when a payment is made the bank account is debited and the appropriate customer account is credited."], a: 2 },
+  { id: 287, ch: 1, q: "Which term refers to business processes that are not executed by a single group or function?", o: ["Silo Effect", "Cross-Functional", "Functional Structure", "Organizational Structure"], a: 2 },
+  { id: 288, ch: 3, q: "In fulfilment process, when Goods issue is created, which accounts will be affected?", o: ["Inventory account increased, customer receivable account increased", "Inventory account increased, Cost of goods sold account decreased", "Inventory account decreased, Cost of goods sold account increased", "Inventory account decreased, customer receivable account decreased"], a: 3 },
+  { id: 289, ch: 5, q: "Which term refers to an ordered listing of accounts that comprise a company's general ledger?", o: ["General ledger", "Balance sheet", "Bank ledger", "Chart of accounts (COA)"], a: 4 },
+  { id: 290, ch: 5, q: "In Fulfillment process, when invoice is created, which accounts will be affected?", o: ["Revenue account increased, customer receivable account increased", "Revenue account increased, cost of goods sold increased.", "Revenue account decreased, cost of goods sold account decreased", "Revenue account decreased, customer receivable account decreased"], a: 1 },
+  { id: 291, ch: 4, q: "A three-way match involves which of the following documents?", o: ["Purchase Order, Goods Receipt Document, Invoice", "Purchase Requisition, Goods Receipt Document, Invoice", "Purchase Order, Packing List, Invoice", "Purchase Requisition, Packing List, Invoice"], a: 1 },
+  { id: 292, ch: 5, q: "Which term does represent the debt that the company owes to external partners, including the debt owed to the supplier and loans from financial institutions?", o: ["Liabilities", "Equity", "Assets", "Revenues"], a: 1 },
+  { id: 293, ch: 6, q: "Which process uses historical data and sales forecasts to plan which materials will be procured and produced?", o: ["Material Planning", "Procurement Process", "Production Process", "Fulfillment Process."], a: 1 },
+  { id: 294, ch: 5, q: "Which of the following statements regarding reconciliation accounts are not true?", o: ["Data are posted directly into them", "Data are automatically posted into them after they are posted to the corresponding sub-ledger", "The reconciliation account includes the sum of the postings of the sub-ledgers", "None of the above"], a: 1 },
+  { id: 295, ch: 5, q: "Which of the following is used to report data needed to meet legal and regulatory requirements?", o: ["Assets", "Equity", "Tangible document", "Financial statement"], a: 4 },
+  { id: 296, ch: 1, q: "The following statement \"ABC company will obtain at least 200000 USD in profit in 2017\" shows", o: ["Business goal", "Business mission", "Business vision", "All of above"], a: 1 },
+  { id: 297, ch: 5, q: "Which of the following equation does represent the balance of balance sheet accounts in FI?", o: ["Equities = Liabilities + Assets", "Assets = Liabilities", "Assets = Liabilities + Equities", "Liabilities = Equities + Assets"], a: 3 },
+  { id: 298, ch: 3, q: "Which of the following steps in the fulfillment process have an impact on the financials of the company receiving the order from the customer?", o: ["receive customer inquiry, send quotation", "send quotation", "receive customer purchase order", "send shipment, receive customer payment"], a: 4 },
+  { id: 299, ch: 4, q: "Which of the following documents informs about the contents in a shipment?", o: ["Invoice", "Purchase Order", "Goods Receipt Document", "Packing List"], a: 3 },
+  { id: 300, ch: 3, q: "Which information does help to manage the whole fullfilment process?", o: ["Schedule lines", "Conditions", "Item conditions", "Document flow"], a: 4 }
+];
+
+// ==================== APP STATE ====================
+const STORAGE_KEY = 'erp_quiz_300_state_v1';
+let state = {
+  answers: {}, // { [questionId]: selectedOptionIndex1Based }
+  currentIdx: 0, // index in activeList
+  mode: 'single', // 'single' | 'all'
+  filter: 'all', // 'all' | 'unanswered' | 'correct' | 'wrong'
+  retryIds: null // null or array of question ids
+};
+
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (saved && typeof saved === 'object') {
+      state.answers = saved.answers || {};
+      state.currentIdx = Number.isInteger(saved.currentIdx) ? saved.currentIdx : 0;
+      state.mode = saved.mode === 'all' ? 'all' : 'single';
+    }
+    const theme = localStorage.getItem('erp_quiz_theme');
+    if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    }
+  } catch (e) {}
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      answers: state.answers,
+      currentIdx: state.currentIdx,
+      mode: state.mode
+    }));
+  } catch (e) {}
+}
+
+function getActiveList() {
+  if (state.retryIds && state.retryIds.length > 0) {
+    return QUESTIONS.filter(q => state.retryIds.includes(q.id));
+  }
+  return QUESTIONS;
+}
+
+function getFilteredList() {
+  const base = getActiveList();
+  if (state.filter === 'unanswered') return base.filter(q => !state.answers[q.id]);
+  if (state.filter === 'correct') return base.filter(q => state.answers[q.id] === q.a);
+  if (state.filter === 'wrong') return base.filter(q => state.answers[q.id] && state.answers[q.id] !== q.a);
+  return base;
+}
+
+// ==================== RENDER HELPERS ====================
+function renderQuestionCard(q, inAllMode = false) {
+  const userAns = state.answers[q.id];
+  const isAnswered = Boolean(userAns);
+  const isCorrect = userAns === q.a;
+  const labels = ['A', 'B', 'C', 'D'];
+
+  let statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">Chưa làm</span>`;
+  if (isAnswered) {
+    statusBadge = isCorrect
+      ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300">✓ Chính xác</span>`
+      : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300">✗ Chưa đúng</span>`;
+  }
+
+  const optionsHtml = q.o.map((opt, idx) => {
+    const val = idx + 1;
+    let cls = 'border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/50 hover:border-blue-400 hover:bg-blue-50/50 dark:hover:bg-blue-950/30 cursor-pointer';
+    let badgeCls = 'bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-600';
+    let extra = '';
+
+    if (isAnswered) {
+      cls = 'border-slate-200 dark:border-slate-700 bg-slate-50/40 dark:bg-slate-800/30 opacity-75 cursor-default';
+      if (val === q.a) {
+        cls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-100 ring-1 ring-emerald-500 opacity-100';
+        badgeCls = 'bg-emerald-600 text-white border-emerald-600';
+        extra = `<span class="ml-auto text-xs font-bold text-emerald-700 dark:text-emerald-400 whitespace-nowrap">Đáp án đúng ✓</span>`;
+      } else if (val === userAns && val !== q.a) {
+        cls = 'border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-100 ring-1 ring-rose-500 opacity-100';
+        badgeCls = 'bg-rose-600 text-white border-rose-600';
+        extra = `<span class="ml-auto text-xs font-bold text-rose-700 dark:text-rose-400 whitespace-nowrap">Bạn chọn ✗</span>`;
+      }
+    }
+
+    return `
+      <button type="button"
+        ${isAnswered ? 'disabled' : ''}
+        data-qid="${q.id}" data-val="${val}"
+        class="option-btn w-full text-left p-3 sm:p-3.5 rounded-xl border-2 transition flex items-start gap-3 ${cls}">
+        <span class="w-7 h-7 shrink-0 rounded-lg flex items-center justify-center text-xs font-bold ${badgeCls}">${labels[idx] || val}</span>
+        <span class="text-sm sm:text-[15px] leading-snug pt-0.5 flex-1">${opt}</span>
+        ${extra}
+      </button>
+    `;
+  }).join('');
+
+  const feedbackHtml = isAnswered ? `
+    <div class="mt-4 p-3.5 rounded-xl border text-sm flex flex-wrap items-center gap-2 ${isCorrect ? 'bg-emerald-50 border-emerald-200 text-emerald-800 dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-200' : 'bg-rose-50 border-rose-200 text-rose-800 dark:bg-rose-950/40 dark:border-rose-800 dark:text-rose-200'}">
+      <strong>${isCorrect ? 'Chính xác!' : 'Chưa đúng!'}</strong>
+      <span>Đáp án đúng theo đề là <strong>Lựa chọn ${q.a} (${labels[q.a - 1]})</strong>: ${q.o[q.a - 1]}</span>
+    </div>
+  ` : '';
+
+  const wrapperCls = inAllMode
+    ? 'bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-6 scroll-mt-32'
+    : '';
+
+  return `
+    <div class="${wrapperCls}" id="q-card-${q.id}">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold">Câu ${q.id}</span>
+          <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-medium">Chương ${q.ch}</span>
+        </div>
+        ${statusBadge}
+      </div>
+      <h3 class="text-base sm:text-lg font-semibold leading-relaxed text-slate-900 dark:text-slate-50 mb-3">${q.q}</h3>
+      ${q.v && visuals[q.v] ? visuals[q.v] : ''}
+      <div class="space-y-2.5 mt-4">${optionsHtml}</div>
+      ${feedbackHtml}
+    </div>
+  `;
+}
+
+function updateStats() {
+  const total = QUESTIONS.length;
+  let correct = 0, wrong = 0;
+  QUESTIONS.forEach(q => {
+    const ans = state.answers[q.id];
+    if (ans) {
+      if (ans === q.a) correct++;
+      else wrong++;
+    }
+  });
+  const answered = correct + wrong;
+  const pct = Math.round((answered / total) * 100);
+
+  document.getElementById('progressText').textContent = `Đã trả lời: ${answered} / ${total} (${pct}%)`;
+  document.getElementById('correctCount').textContent = correct;
+  document.getElementById('wrongCount').textContent = wrong;
+  document.getElementById('unansweredCount').textContent = total - answered;
+  document.getElementById('barCorrect').style.width = `${(correct / total) * 100}%`;
+  document.getElementById('barWrong').style.width = `${(wrong / total) * 100}%`;
+}
+
+function renderNavigator() {
+  const grid = document.getElementById('navigatorGrid');
+  const filtered = getFilteredList();
+  const activeList = getActiveList();
+  const currentQ = activeList[state.currentIdx];
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div class="col-span-full text-center text-xs text-slate-500 py-6">Không có câu hỏi nào ở mục này.</div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(q => {
+    const ans = state.answers[q.id];
+    let cls = 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+    if (ans) {
+      cls = ans === q.a
+        ? 'bg-emerald-500 text-white hover:bg-emerald-600'
+        : 'bg-rose-500 text-white hover:bg-rose-600';
+    }
+    const isCurrent = currentQ && currentQ.id === q.id && state.mode === 'single';
+    const ring = isCurrent ? 'ring-2 ring-blue-600 ring-offset-1 dark:ring-offset-slate-900 font-extrabold' : 'font-medium';
+    return `<button type="button" data-nav-id="${q.id}" class="nav-btn h-8 rounded-lg text-xs transition ${cls} ${ring}">${q.id}</button>`;
+  }).join('');
+}
+
+function renderMain() {
+  const activeList = getActiveList();
+  if (state.currentIdx >= activeList.length) state.currentIdx = Math.max(0, activeList.length - 1);
+
+  const retryBanner = document.getElementById('retryBanner');
+  if (state.retryIds && state.retryIds.length > 0) {
+    retryBanner.classList.remove('hidden');
+    document.getElementById('retryCount').textContent = state.retryIds.length;
+  } else {
+    retryBanner.classList.add('hidden');
+  }
+
+  const singleContainer = document.getElementById('singleViewContainer');
+  const allContainer = document.getElementById('allViewContainer');
+  const modeBtn = document.getElementById('toggleModeBtn');
+
+  if (state.mode === 'single') {
+    modeBtn.textContent = 'Chế độ: Làm từng câu';
+    singleContainer.classList.remove('hidden');
+    allContainer.classList.add('hidden');
+    const q = activeList[state.currentIdx];
+    if (q) {
+      document.getElementById('singleQuestionContent').innerHTML = renderQuestionCard(q, false);
+    }
+    document.getElementById('prevBtn').disabled = state.currentIdx <= 0;
+    document.getElementById('nextBtn').disabled = state.currentIdx >= activeList.length - 1;
+  } else {
+    modeBtn.textContent = 'Chế độ: Hiển thị toàn bộ';
+    singleContainer.classList.add('hidden');
+    allContainer.classList.remove('hidden');
+    allContainer.innerHTML = getFilteredList().map(q => renderQuestionCard(q, true)).join('');
+  }
+
+  updateStats();
+  renderNavigator();
+}
+
+function selectAnswer(qid, val) {
+  if (state.answers[qid]) return; // lock once answered
+  state.answers[qid] = val;
+  saveState();
+  renderMain();
+
+  // Check if all completed
+  const totalAnswered = Object.keys(state.answers).length;
+  if (totalAnswered === QUESTIONS.length) {
+    setTimeout(() => openReport(), 450);
+  }
+}
+
+// ==================== REPORT MODAL ====================
+function openReport() {
+  const total = QUESTIONS.length;
+  let correct = 0, wrong = 0;
+  const wrongList = [];
+  const byCh = { 1: { c: 0, t: 0 }, 2: { c: 0, t: 0 }, 3: { c: 0, t: 0 }, 4: { c: 0, t: 0 }, 5: { c: 0, t: 0 }, 6: { c: 0, t: 0 } };
+
+  QUESTIONS.forEach(q => {
+    if (byCh[q.ch]) byCh[q.ch].t++;
+    const ans = state.answers[q.id];
+    if (ans) {
+      if (ans === q.a) {
+        correct++;
+        if (byCh[q.ch]) byCh[q.ch].c++;
+      } else {
+        wrong++;
+        wrongList.push({ q, ans });
+      }
+    }
+  });
+
+  const unanswered = total - correct - wrong;
+  const acc = total > 0 ? ((correct / total) * 100).toFixed(1) : '0.0';
+  const score10 = ((correct / total) * 10).toFixed(2);
+  const labels = ['A', 'B', 'C', 'D'];
+
+  const chHtml = Object.entries(byCh).map(([ch, stat]) => {
+    const p = stat.t > 0 ? Math.round((stat.c / stat.t) * 100) : 0;
+    return `
+      <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+        <div class="flex justify-between text-xs font-semibold mb-1">
+          <span>Chương ${ch}</span>
+          <span>${stat.c} / ${stat.t} (${p}%)</span>
+        </div>
+        <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+          <div class="h-full bg-blue-600 rounded-full" style="width:${p}%"></div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  const wrongHtml = wrongList.length === 0
+    ? `<div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 text-sm font-medium text-center">🎉 Bạn chưa có câu sai nào!</div>`
+    : wrongList.map(({ q, ans }) => `
+      <div class="p-3.5 rounded-xl border border-rose-200 dark:border-rose-900/60 bg-rose-50/40 dark:bg-rose-950/20 text-sm">
+        <div class="flex items-start justify-between gap-2 mb-1.5">
+          <span class="font-bold text-rose-700 dark:text-rose-400">Câu ${q.id} (Chương ${q.ch})</span>
+          <button type="button" data-jump-id="${q.id}" class="jump-wrong-btn px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shrink-0">Xem câu này</button>
+        </div>
+        <p class="font-medium text-slate-800 dark:text-slate-100 mb-2">${q.q}</p>
+        <div class="space-y-1 text-xs">
+          <div class="text-rose-700 dark:text-rose-300">✗ <strong>Bạn chọn:</strong> (${labels[ans - 1]}) ${q.o[ans - 1]}</div>
+          <div class="text-emerald-700 dark:text-emerald-300">✓ <strong>Đáp án đúng:</strong> (${labels[q.a - 1]}) ${q.o[q.a - 1]}</div>
+        </div>
+      </div>
+    `).join('');
+
+  document.getElementById('reportBody').innerHTML = `
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div class="p-3.5 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 text-center">
+        <div class="text-xs text-blue-700 dark:text-blue-300 font-semibold">Điểm (thang 10)</div>
+        <div class="text-2xl font-extrabold text-blue-700 dark:text-blue-300">${score10}</div>
+      </div>
+      <div class="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-center">
+        <div class="text-xs text-emerald-700 dark:text-emerald-300 font-semibold">Số câu đúng</div>
+        <div class="text-2xl font-extrabold text-emerald-700 dark:text-emerald-300">${correct} <span class="text-xs font-medium">(${acc}%)</span></div>
+      </div>
+      <div class="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-center">
+        <div class="text-xs text-rose-700 dark:text-rose-300 font-semibold">Số câu sai</div>
+        <div class="text-2xl font-extrabold text-rose-700 dark:text-rose-300">${wrong}</div>
+      </div>
+      <div class="p-3.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center">
+        <div class="text-xs text-slate-600 dark:text-slate-400 font-semibold">Chưa trả lời</div>
+        <div class="text-2xl font-extrabold text-slate-700 dark:text-slate-200">${unanswered}</div>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="text-sm font-bold mb-2.5">Thống kê theo chương</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">${chHtml}</div>
+    </div>
+
+    <div>
+      <h3 class="text-sm font-bold mb-2.5">Danh sách các câu làm sai (${wrongList.length} câu)</h3>
+      <div class="space-y-2.5">${wrongHtml}</div>
+    </div>
+  `;
+
+  document.getElementById('retryWrongBtn').disabled = wrongList.length === 0;
+  document.getElementById('reportModal').classList.remove('hidden');
+}
+
+function closeReport() {
+  document.getElementById('reportModal').classList.add('hidden');
+}
+
+function showConfirm(title, message, onOk) {
+  document.getElementById('confirmTitle').textContent = title;
+  document.getElementById('confirmMessage').textContent = message;
+  const modal = document.getElementById('confirmModal');
+  modal.classList.remove('hidden');
+  const okBtn = document.getElementById('confirmOk');
+  const cancelBtn = document.getElementById('confirmCancel');
+  const cleanup = () => {
+    modal.classList.add('hidden');
+    okBtn.onclick = null;
+    cancelBtn.onclick = null;
+  };
+  okBtn.onclick = () => { cleanup(); onOk(); };
+  cancelBtn.onclick = cleanup;
+}
+
+// ==================== EVENT LISTENERS ====================
+document.addEventListener('click', (e) => {
+  const optBtn = e.target.closest('.option-btn');
+  if (optBtn && !optBtn.disabled) {
+    selectAnswer(Number(optBtn.dataset.qid), Number(optBtn.dataset.val));
+    return;
+  }
+
+  const navBtn = e.target.closest('.nav-btn');
+  if (navBtn) {
+    const id = Number(navBtn.dataset.navId);
+    if (state.mode === 'single') {
+      const idx = getActiveList().findIndex(q => q.id === id);
+      if (idx !== -1) {
+        state.currentIdx = idx;
+        saveState();
+        renderMain();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    } else {
+      const el = document.getElementById(`q-card-${id}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    return;
+  }
+
+  const jumpBtn = e.target.closest('.jump-wrong-btn');
+  if (jumpBtn) {
+    const id = Number(jumpBtn.dataset.jumpId);
+    closeReport();
+    state.retryIds = null;
+    state.filter = 'all';
+    const idx = QUESTIONS.findIndex(q => q.id === id);
+    if (state.mode === 'single' && idx !== -1) {
+      state.currentIdx = idx;
+      renderMain();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      renderMain();
+      const el = document.getElementById(`q-card-${id}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    return;
+  }
+});
+
+document.getElementById('prevBtn').addEventListener('click', () => {
+  if (state.currentIdx > 0) {
+    state.currentIdx--;
+    saveState();
+    renderMain();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+});
+
+document.getElementById('nextBtn').addEventListener('click', () => {
+  if (state.currentIdx < getActiveList().length - 1) {
+    state.currentIdx++;
+    saveState();
+    renderMain();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+});
+
+document.getElementById('toggleModeBtn').addEventListener('click', () => {
+  state.mode = state.mode === 'single' ? 'all' : 'single';
+  saveState();
+  renderMain();
+});
+
+document.getElementById('filterButtons').addEventListener('click', (e) => {
+  const btn = e.target.closest('.filter-btn');
+  if (!btn) return;
+  state.filter = btn.dataset.filter;
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    b.classList.remove('bg-blue-600', 'text-white');
+    b.classList.add('bg-slate-100', 'dark:bg-slate-800');
+  });
+  btn.classList.remove('bg-slate-100', 'dark:bg-slate-800');
+  btn.classList.add('bg-blue-600', 'text-white');
+  renderMain();
+});
+
+document.getElementById('reportBtn').addEventListener('click', openReport);
+document.getElementById('closeReportBtn').addEventListener('click', closeReport);
+document.getElementById('closeReportBtn2').addEventListener('click', closeReport);
+
+document.getElementById('retryWrongBtn').addEventListener('click', () => {
+  const wrongIds = QUESTIONS.filter(q => state.answers[q.id] && state.answers[q.id] !== q.a).map(q => q.id);
+  if (wrongIds.length === 0) return;
+  wrongIds.forEach(id => delete state.answers[id]);
+  state.retryIds = wrongIds;
+  state.currentIdx = 0;
+  state.filter = 'all';
+  saveState();
+  closeReport();
+  renderMain();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+document.getElementById('exitRetryBtn').addEventListener('click', () => {
+  state.retryIds = null;
+  state.currentIdx = 0;
+  renderMain();
+});
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  showConfirm('Làm lại từ đầu?', 'Toàn bộ tiến độ và câu trả lời đã lưu sẽ bị xóa. Bạn có chắc chắn muốn làm lại?', () => {
+    state.answers = {};
+    state.currentIdx = 0;
+    state.retryIds = null;
+    state.filter = 'all';
+    saveState();
+    renderMain();
+  });
+});
+
+document.getElementById('themeToggle').addEventListener('click', () => {
+  const isDark = document.documentElement.classList.toggle('dark');
+  try { localStorage.setItem('erp_quiz_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+});
+
+// Keyboard shortcuts
+document.addEventListener('keydown', (e) => {
+  if (state.mode !== 'single') return;
+  if (!document.getElementById('reportModal').classList.contains('hidden')) return;
+  if (!document.getElementById('confirmModal').classList.contains('hidden')) return;
+
+  const activeList = getActiveList();
+  const q = activeList[state.currentIdx];
+  if (!q) return;
+
+  if (e.key === 'ArrowLeft' && state.currentIdx > 0) {
+    state.currentIdx--;
+    saveState();
+    renderMain();
+  } else if (e.key === 'ArrowRight' && state.currentIdx < activeList.length - 1) {
+    state.currentIdx++;
+    saveState();
+    renderMain();
+  } else if (['1', '2', '3', '4'].includes(e.key)) {
+    const val = Number(e.key);
+    if (val <= q.o.length && !state.answers[q.id]) {
+      selectAnswer(q.id, val);
+    }
+  }
+});
+
+// Init
+loadState();
+renderMain();
+</script>
+</body>
+</html>
